@@ -222,7 +222,14 @@ const ItemCheckout = (props) => {
 		["get-distancesss", storeData, address, orderType],
 		() => GoogleApi.distanceApi(storeData, address),
 		{
-			enabled: true,
+			enabled: !!(
+				storeData?.latitude &&
+				storeData?.longitude &&
+				address &&
+				(address?.lat || address?.latitude) &&
+				(address?.lng || address?.longitude) &&
+				orderType !== "take_away"
+			),
 			onError: onErrorResponse,
 		}
 	);

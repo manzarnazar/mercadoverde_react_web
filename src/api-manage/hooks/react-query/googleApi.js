@@ -20,14 +20,20 @@ export const GoogleApi = {
     if(!origin || !destination) {
       throw new Error("Origin and destination must be provided");
     }
+    const originLat = origin.latitude;
+    const originLng = origin.longitude;
+    const destLat = destination.lat || destination?.latitude;
+    const destLng = destination.lng || destination?.longitude;
+    
+    if(!originLat || !originLng) {
+      throw new Error("Origin must have latitude and longitude");
+    }
+    if(!destLat || !destLng) {
+      throw new Error("Destination must have latitude and longitude");
+    }
+    
     return MainApi.get(
-      `/api/v1/config/distance-api?origin_lat=${origin.latitude}&origin_lng=${
-        origin.longitude
-      }&destination_lat=${
-        destination.lat ? destination.lat : destination?.latitude
-      }&destination_lng=${
-        destination.lng ? destination.lng : destination?.longitude
-      }&mode=WALK`
+      `/api/v1/config/distance-api?origin_lat=${originLat}&origin_lng=${originLng}&destination_lat=${destLat}&destination_lng=${destLng}&mode=WALK`
     );
   },
   geoCodeApi: (location) => {
