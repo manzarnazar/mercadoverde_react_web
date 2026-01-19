@@ -1,5 +1,15 @@
 import axios from "axios";
-export const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+
+// Ensure base URL uses HTTPS to prevent mixed content errors
+const ensureHttpsUrl = (url) => {
+  if (!url || typeof url !== "string") return url;
+  if (url.startsWith("http://")) {
+    return url.replace("http://", "https://");
+  }
+  return url;
+};
+
+export const baseUrl = ensureHttpsUrl(process.env.NEXT_PUBLIC_BASE_URL);
 const MainApi = axios.create({
   baseURL: baseUrl,
 });

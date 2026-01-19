@@ -1058,6 +1058,24 @@ export const removeDuplicates = (array, property) => {
     return false;
   });
 };
+/**
+ * Converts HTTP URLs to HTTPS to prevent mixed content errors
+ * @param {string} url - The URL to convert
+ * @returns {string} - The URL with HTTPS protocol
+ */
+export const ensureHttps = (url) => {
+  if (!url || typeof url !== "string") return url;
+  // If URL starts with http://, replace with https://
+  if (url.startsWith("http://")) {
+    return url.replace("http://", "https://");
+  }
+  // If URL doesn't have a protocol, return as is (relative URLs)
+  if (!url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("//")) {
+    return url;
+  }
+  return url;
+};
+
 export const getImageUrl = (storage, imageType, configData) => {
   if (!configData) return null;
   const storageMapping = {
@@ -1072,7 +1090,7 @@ export const getImageUrl = (storage, imageType, configData) => {
       : storageMapping[storage?.value];
 
   const url = baseUrlSet?.[imageType];
-  return url || null;
+  return url ? ensureHttps(url) : null;
 };
 export const getHeaderImageUrl = (storage, imageType, landingData) => {
   if (!landingData) return null;
@@ -1088,23 +1106,23 @@ export const getHeaderImageUrl = (storage, imageType, landingData) => {
       : storageMapping[storage];
 
   const url = baseUrlSet?.[imageType];
-  return url || null;
+  return url ? ensureHttps(url) : null;
 };
 
 export const getHomePageBannerImageUrl = (storage, imageType, bannerData) => {
+  let url = null;
   if (storage === null || storage === "public") {
-    return (
+    url =
       bannerData.promotional_banner_url ||
       bannerData?.why_choose_url ||
-      bannerData?.banner_video_content_url
-    );
+      bannerData?.banner_video_content_url;
   } else if (storage === "s3") {
-    return (
+    url =
       bannerData.promotional_banner_s3_url ||
       bannerData?.why_choose_s3_url ||
-      bannerData?.banner_video_content_s3_url
-    );
+      bannerData?.banner_video_content_s3_url;
   }
+  return url ? ensureHttps(url) : null;
 };
 export const removeSpecialCharacters = (inputString) => {
   // Define the pattern for special characters

@@ -2,7 +2,7 @@ import { Avatar, Grid } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getImageUrl } from "utils/CustomFunctions";
+import { getImageUrl, ensureHttps } from "utils/CustomFunctions";
 import useGetModule from "../../../api-manage/hooks/react-query/useGetModule";
 import { getLanguage } from "helper-functions/getLanguage";
 import { setModules } from "redux/slices/configData";
@@ -37,7 +37,7 @@ const ModuleWiseNav = (props) => {
 		"customer_image_url",
 		configData
 	)}/${profileInfo?.image}`;
-	const favIcon = configData?.logo_full_url;
+	const favIcon = ensureHttps(configData?.logo_full_url);
 	const lanDirection = getLanguage();
 	const dispatch = useDispatch();
 	useEffect(() => {

@@ -2,6 +2,7 @@ import React, { memo, useEffect, useState } from "react";
 import { CustomImageContainerStyled } from "styled-components/CustomStyles.style";
 import placeholder from "../../public/static/no-image-found.png";
 import { Box } from "@mui/system";
+import { ensureHttps } from "../utils/CustomFunctions";
 
 const CustomImageContainer = ({
   cursor,
@@ -28,7 +29,7 @@ const CustomImageContainer = ({
 }) => {
   const [imageFile, setState] = useState(null);
   useEffect(() => {
-    setState(src ? src : placeholder?.src);
+    setState(src ? ensureHttps(src) : placeholder?.src);
   }, [src]);
 
   return (

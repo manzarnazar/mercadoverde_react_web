@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import placeholder from "../../public/static/no-image-found.png";
+import { ensureHttps } from "../utils/CustomFunctions";
 
 const shimmer = (w, h) => `
 <svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -33,11 +34,11 @@ const NextImage = ({
    borderRadius,
    aspectRatio,
    ...props
- }) => {
-  const [currentSrc, setCurrentSrc] = useState(src || altSrc);
+}) => {
+  const [currentSrc, setCurrentSrc] = useState(ensureHttps(src || altSrc));
 
   useEffect(() => {
-    setCurrentSrc(src || altSrc);
+    setCurrentSrc(ensureHttps(src || altSrc));
   }, [src, altSrc]);
 
   const handleError = () => {
