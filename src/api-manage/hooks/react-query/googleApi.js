@@ -12,6 +12,9 @@ export const GoogleApi = {
     return MainApi.get(`/api/v1/config/place-api-details?placeid=${placeId}`);
   },
   getZoneId: (location) => {
+    if (!location || !location.lat || !location.lng) {
+      throw new Error("Location with lat and lng must be provided");
+    }
     return MainApi.get(
       `/api/v1/config/get-zone-id?lat=${location.lat}&lng=${location.lng}`
     );

@@ -203,13 +203,18 @@ const ItemCheckout = (props) => {
 		}
 	}, [storeId]);
 
-	const currentLatLng = JSON.parse(
-		window.localStorage.getItem("currentLatLng")
-	);
+	const currentLatLng = typeof window !== "undefined" 
+		? JSON.parse(window.localStorage.getItem("currentLatLng") || "null")
+		: null;
 	const { data: zoneData } = useQuery(
-		["zoneId", location],
+		["zoneId", currentLatLng],
 		async () => GoogleApi.getZoneId(currentLatLng),
 		{
+			enabled: !!(
+				currentLatLng &&
+				currentLatLng.lat &&
+				currentLatLng.lng
+			),
 			retry: 1,
 		}
 	);
@@ -568,9 +573,9 @@ const ItemCheckout = (props) => {
 								const callBackUrl = token
 									? `${window.location.origin}/profile?page=${page}`
 									: `${window.location.origin}/order?order_id=${response?.data?.order_id}&total=${response?.data?.total_ammount}`;
-								const url = `${newBaseUrl}/payment-mobile?order_id=${response?.data?.order_id
+								const url = `${typeof newBaseUrl === 'string' ? newBaseUrl : ''}/payment-mobile?order_id=${response?.data?.order_id
 									}&customer_id=${customerData?.data?.id ?? guest_id
-									}&callback=${callBackUrl},`;
+									}&callback=${encodeURIComponent(callBackUrl)}`;
 								localStorage.setItem("totalAmount", totalAmount);
 								dispatch(setClearCart());
 								Router.push(url);
@@ -640,11 +645,11 @@ const ItemCheckout = (props) => {
 							const callBackUrl = token
 								? `${window.location.origin}/profile?page=${page}`
 								: `${window.location.origin}/home`;
-							const url = `${baseUrl}/payment-mobile?order_id=${response?.data?.order_id
+							const url = `${typeof baseUrl === 'string' ? baseUrl : ''}/payment-mobile?order_id=${response?.data?.order_id
 								}&customer_id=${customerData?.data?.id ?? response?.data?.user_id
 									? response?.data?.user_id
 									: guest_id
-								}&payment_platform=${payment_platform}&callback=${callBackUrl}&payment_method=${paymentMethod}`;
+								}&payment_platform=${payment_platform}&callback=${encodeURIComponent(callBackUrl)}&payment_method=${paymentMethod}`;
 							localStorage.setItem("totalAmount", totalAmount);
 							dispatch(setGuestUserInfo(null));
 							dispatch(setOrderDetailsModal(true));

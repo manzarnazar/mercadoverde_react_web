@@ -9,7 +9,11 @@ const ensureHttpsUrl = (url) => {
   return url;
 };
 
-export const baseUrl = ensureHttpsUrl(process.env.NEXT_PUBLIC_BASE_URL);
+export const baseUrl = ensureHttpsUrl(
+  typeof process.env.NEXT_PUBLIC_BASE_URL === 'string' 
+    ? process.env.NEXT_PUBLIC_BASE_URL 
+    : ''
+);
 const MainApi = axios.create({
   baseURL: baseUrl,
 });
