@@ -203,18 +203,13 @@ const ItemCheckout = (props) => {
 		}
 	}, [storeId]);
 
-	const currentLatLng = typeof window !== "undefined" 
-		? JSON.parse(window.localStorage.getItem("currentLatLng") || "null")
-		: null;
+	const currentLatLng = JSON.parse(
+		window.localStorage.getItem("currentLatLng")
+	);
 	const { data: zoneData } = useQuery(
-		["zoneId", currentLatLng],
+		["zoneId", location],
 		async () => GoogleApi.getZoneId(currentLatLng),
 		{
-			enabled: !!(
-				currentLatLng &&
-				currentLatLng.lat &&
-				currentLatLng.lng
-			),
 			retry: 1,
 		}
 	);
@@ -227,14 +222,7 @@ const ItemCheckout = (props) => {
 		["get-distancesss", storeData, address, orderType],
 		() => GoogleApi.distanceApi(storeData, address),
 		{
-			enabled: !!(
-				storeData?.latitude &&
-				storeData?.longitude &&
-				address &&
-				(address?.lat || address?.latitude) &&
-				(address?.lng || address?.longitude) &&
-				orderType !== "take_away"
-			),
+			enabled: true,
 			onError: onErrorResponse,
 		}
 	);
@@ -573,9 +561,9 @@ const ItemCheckout = (props) => {
 								const callBackUrl = token
 									? `${window.location.origin}/profile?page=${page}`
 									: `${window.location.origin}/order?order_id=${response?.data?.order_id}&total=${response?.data?.total_ammount}`;
-								const url = `${typeof newBaseUrl === 'string' ? newBaseUrl : ''}/payment-mobile?order_id=${response?.data?.order_id
+								const url = `${newBaseUrl}/payment-mobile?order_id=${response?.data?.order_id
 									}&customer_id=${customerData?.data?.id ?? guest_id
-									}&callback=${encodeURIComponent(callBackUrl)}`;
+									}&callback=${callBackUrl},`;
 								localStorage.setItem("totalAmount", totalAmount);
 								dispatch(setClearCart());
 								Router.push(url);
@@ -645,11 +633,11 @@ const ItemCheckout = (props) => {
 							const callBackUrl = token
 								? `${window.location.origin}/profile?page=${page}`
 								: `${window.location.origin}/home`;
-							const url = `${typeof baseUrl === 'string' ? baseUrl : ''}/payment-mobile?order_id=${response?.data?.order_id
+							const url = `${baseUrl}/payment-mobile?order_id=${response?.data?.order_id
 								}&customer_id=${customerData?.data?.id ?? response?.data?.user_id
 									? response?.data?.user_id
 									: guest_id
-								}&payment_platform=${payment_platform}&callback=${encodeURIComponent(callBackUrl)}&payment_method=${paymentMethod}`;
+								}&payment_platform=${payment_platform}&callback=${callBackUrl}&payment_method=${paymentMethod}`;
 							localStorage.setItem("totalAmount", totalAmount);
 							dispatch(setGuestUserInfo(null));
 							dispatch(setOrderDetailsModal(true));

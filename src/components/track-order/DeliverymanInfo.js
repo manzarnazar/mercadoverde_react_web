@@ -33,12 +33,6 @@ const DeliverymanInfo = (props) => {
     ["get-distance", origin, destination],
     () => GoogleApi.distanceApi(origin, destination),
     {
-      enabled: !!(
-        origin?.latitude &&
-        origin?.longitude &&
-        destination?.latitude &&
-        destination?.longitude
-      ),
       onError: onErrorResponse,
     }
   );
