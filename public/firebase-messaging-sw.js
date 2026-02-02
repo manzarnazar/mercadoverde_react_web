@@ -6,13 +6,14 @@ importScripts(
 );
 // // Initialize the Firebase app in the service worker by passing the generated config
 const firebaseConfig = {
-  apiKey: "AIzaSyAxAdlAJ5DB0CG-257qBUdaOzgJj2M3T1M",
-  authDomain: "abastos-app.firebaseapp.com",
-  projectId: "abastos-app",
-  storageBucket: "abastos-app.firebasestorage.app",
-  messagingSenderId: "329776474866",
-  appId: "1:329776474866:web:2d0a09f52ed1eda4c83e6b",
-  measurementId: "G-LGMMR2B7FT"
+  apiKey: "AIzaSyBv2m2kqhIGAKbRqmkE-BMp4Z6s_tQb1no",
+  authDomain: "mercado-verde-971b5.firebaseapp.com",
+  databaseURL: "https://mercado-verde-971b5-default-rtdb.firebaseio.com",
+  projectId: "mercado-verde-971b5",
+  storageBucket: "mercado-verde-971b5.firebasestorage.app",
+  messagingSenderId: "1097619108132",
+  appId: "1:1097619108132:web:d489314d3ece4e94b3c3b1",
+  measurementId: "G-Y9MXFF4QE1"
 };
 
 firebase?.initializeApp(firebaseConfig);
