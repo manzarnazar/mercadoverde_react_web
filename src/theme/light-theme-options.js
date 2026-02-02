@@ -32,24 +32,24 @@ const background = {
 const divider = "#E6E8F0";
 
 const primary = {
-	main: "#026f3b",
-	deep: "#026034",
+	main: "#449C4A",
+	deep: "#36883D",
 	light: "#EBFDF2",
-	dark: "#1c6641",
+	dark: "#36883D",
 	semiLight: "#E4FFF3",
 	contrastText: "#FFFFFF",
-	customType1: "#0DCB72",
-	customType2: "#3BB77E",
-	customType3: "#29CE00",
+	customType1: "#5BB060",
+	customType2: "#5BB060",
+	customType3: "#5BB060",
 	overLay: "#000000",
-	lite: "rgba(2, 111, 59, 0.1)",
-	icon: "#026f3b",
+	lite: "rgba(68, 156, 74, 0.1)",
+	icon: "#449C4A",
 };
 const moduleTheme = {
-	pharmacy: "#026f3b",
-	ecommerce: "#026f3b",
-	food: "#026f3b",
-	parcel: "#026f3b",
+	pharmacy: "#449C4A",
+	ecommerce: "#449C4A",
+	food: "#449C4A",
+	parcel: "#449C4A",
 };
 const horizontalCardBG = "#E4FFF3";
 

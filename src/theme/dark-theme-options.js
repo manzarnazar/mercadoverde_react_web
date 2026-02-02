@@ -40,16 +40,16 @@ const foodCardColor = neutral[800];
 const roundStackOne = "rgba(255, 255, 255, 0.04)";
 const roundStackTwo = "rgba(255, 255, 255, 0.06)";
 const primary = {
-  main: "#026f3b",
-  light: "#909BEF",
-  dark: "#1c6641",
-  deep: "#026034",
+  main: "#449C4A",
+  light: "#6BB870",
+  dark: "#36883D",
+  deep: "#2d7033",
   contrastText: neutral[900],
   semiLight: "#E4FFF3",
   overLay: "#000000",
-  customType2: "#3BB77E",
-  lite: "rgba(2, 111, 59, 0.1)",
-  customType3: "#29CE00",
+  customType2: "#5BB060",
+  lite: "rgba(68, 156, 74, 0.1)",
+  customType3: "#5BB060",
   icon: "#ffffff",
 };
 
