@@ -129,7 +129,7 @@ export const baseThemeOptions = {
           pointerEvents: "none",
         },
         "#nprogress .bar": {
-          backgroundColor: "#449C4A",
+          backgroundColor: "#6e965e",
           height: 3,
           left: 0,
           position: "fixed",
