@@ -1,7 +1,7 @@
 import usFlag from "./assets/us.svg";
 import arabicFlag from "./assets/arabic-flag-svg.svg";
-import spanishFlag from "./assets/spanish.png";
 import bangladesh from "./assets/bangladesh.png";
+
 export const languageList = [
   {
     languageName: "English",
@@ -13,7 +13,7 @@ export const languageList = [
     languageName: "Spanish",
     languageCode: "es",
     countryCode: "MX",
-    countryFlag: spanishFlag.src,
+    countryFlag: "/spanish.png",
   },
   {
     languageName: "Arabic",
