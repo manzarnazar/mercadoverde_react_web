@@ -6,6 +6,7 @@ import {
 } from "@mui/material";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   CustomBoxFullWidth,
   CustomStackFullWidth,
@@ -19,6 +20,7 @@ const DynamicModuleSelection = dynamic(() =>
   import("./module-selection/ModuleSelectionRaw")
 );
 const HeroSection = ({ landingPageDataheroSection }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isXSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const [currentLocation, setCurrentLocation] = useState(null);
@@ -74,7 +76,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
                 lineHeight: 1.2,
               }}
             >
-              <DollarSignHighlighter theme={theme} text={landingPageDataheroSection?.header_title} />
+              <DollarSignHighlighter theme={theme} text={landingPageDataheroSection?.header_title ? t(landingPageDataheroSection.header_title) : undefined} />
 
             </Typography>
             <Typography
@@ -87,7 +89,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
                 lineHeight: 1.2,
               }}
             >
-              {landingPageDataheroSection?.header_sub_title}
+              {landingPageDataheroSection?.header_sub_title ? t(landingPageDataheroSection.header_sub_title) : ""}
             </Typography>
           </CustomStackFullWidth>
           <Box sx={{ marginTop: { xs: "1rem", md: "1.5rem" }, width: "100%", marginInline: "auto" }}>
@@ -103,7 +105,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
 
               }}
             >
-              {landingPageDataheroSection?.header_tag_line}
+              {landingPageDataheroSection?.header_tag_line ? t(landingPageDataheroSection.header_tag_line) : ""}
             </Typography>
             <HeroTitleSection
               landingPageData={landingPageDataheroSection}

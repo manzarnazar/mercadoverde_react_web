@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import DollarSignHighlighter from 'components/DollarSignHighlighter';
+import { useTranslation } from 'react-i18next';
 
 interface GalleryItem {
     id: number;
@@ -71,6 +72,7 @@ const ImageOverlay = styled(Box)({
 const GallerySection: React.FC<GallerySectionProps> = ({
     gallery_section
 }) => {
+    const { t } = useTranslation();
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
@@ -120,7 +122,7 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                             fontWeight: 600,
                         }}
                     >
-                        <DollarSignHighlighter text={dynamicTitle} theme={theme} />
+                        <DollarSignHighlighter text={dynamicTitle ? t(dynamicTitle) : undefined} theme={theme} />
                     </Typography>
                     <Typography
                         variant="h6"
@@ -133,7 +135,7 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                             lineHeight: 1.4,
                         }}
                     >
-                        {dynamicSubtitle}
+                        {dynamicSubtitle ? t(dynamicSubtitle) : ""}
                     </Typography>
                 </Box>
 

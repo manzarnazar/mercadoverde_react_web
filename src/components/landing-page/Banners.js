@@ -1,6 +1,7 @@
 import { Stack, alpha } from "@mui/material";
 import { Box } from "@mui/system";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import Slider from "react-slick";
 import {
   CustomStackFullWidth,
@@ -11,6 +12,7 @@ import CustomContainer from "../container";
 import NextImage from "components/NextImage";
 
 const Banners = ({ promotionalBanner, isSmall, feature }) => {
+  const { t } = useTranslation();
   const infiniteManage = () => {
     if (isSmall) {
       if (promotionalBanner?.length === 1) {
@@ -73,7 +75,7 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
             >
               <NextImage
                 src={item}
-                alt="banners"
+                alt={t("banners")}
                 height={173}
                 width={590}
                 objectFit="cover"
@@ -129,7 +131,7 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
               >
                 <NextImage
                   src={item}
-                  alt="banners"
+                  alt={t("banners")}
                   height={200}
                   width={590}
                   objectFit="cover"
@@ -204,7 +206,7 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
         >
           <NextImage
             src={promotionalBanner[0]?.img}
-            alt="banners"
+            alt={t("banners")}
             height={175}
             width={1250}
             objectFit="cover"

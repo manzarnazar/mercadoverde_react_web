@@ -10,6 +10,7 @@ import {
 import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
 import NextImage from 'components/NextImage';
 import DollarSignHighlighter from 'components/DollarSignHighlighter';
+import { useTranslation } from 'react-i18next';
 
 
 interface CardData {
@@ -29,6 +30,7 @@ interface ClientSectionProps {
 }
 
 const ClientSection: React.FC<ClientSectionProps> = ({ popular_client_section }) => {
+    const { t } = useTranslation();
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     const isTablet = useMediaQuery(theme.breakpoints.down('md'));
@@ -71,7 +73,7 @@ const ClientSection: React.FC<ClientSectionProps> = ({ popular_client_section })
                     fontSize={{ xs: "18px", md: '30px' }}
                     mb={1}
                 >
-                    <DollarSignHighlighter text={popular_client_section?.popular_client_title || 'Our Clients'} theme={theme} />
+                    <DollarSignHighlighter text={popular_client_section?.popular_client_title ? t(popular_client_section.popular_client_title) : t('Our Clients')} theme={theme} />
                     { }
                 </Typography>
                 <Typography
@@ -80,7 +82,7 @@ const ClientSection: React.FC<ClientSectionProps> = ({ popular_client_section })
                     fontSize={{ xs: "14px", md: '16px' }}
                     fontWeight="400"
                 >
-                    {popular_client_section?.popular_client_sub_title || 'Trusted by leading brands for fast and reliable delivery services.'}
+                    {popular_client_section?.popular_client_sub_title ? t(popular_client_section.popular_client_sub_title) : t('Trusted by leading brands for fast and reliable delivery services.')}
                 </Typography>
             </Box>
 
