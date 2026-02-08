@@ -1,9 +1,11 @@
 import { Box } from "@mui/system";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import CustomImageContainer from "../CustomImageContainer";
 import CustomContainer from "../container";
 
 const DiscountBanner = ({ bannerImage, isSmall }) => {
+  const { t } = useTranslation();
   return (
     <>
       {isSmall ? (
@@ -20,7 +22,7 @@ const DiscountBanner = ({ bannerImage, isSmall }) => {
           >
             <CustomImageContainer
               src={bannerImage}
-              alt="banner"
+              alt={t("banners")}
               height="100%"
               width="100%"
               obejctfit="contained"
@@ -41,7 +43,7 @@ const DiscountBanner = ({ bannerImage, isSmall }) => {
           >
             <CustomImageContainer
               src={bannerImage}
-              alt="banner"
+              alt={t("banners")}
               height="100%"
               width="100%"
               obejctfit="contained"

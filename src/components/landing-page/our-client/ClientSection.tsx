@@ -73,7 +73,7 @@ const ClientSection: React.FC<ClientSectionProps> = ({ popular_client_section })
                     fontSize={{ xs: "18px", md: '30px' }}
                     mb={1}
                 >
-                    <DollarSignHighlighter text={popular_client_section?.popular_client_title ? t(popular_client_section.popular_client_title) : t('Our Clients')} theme={theme} />
+                    <DollarSignHighlighter text={t('Our Brands')} theme={theme} />
                     { }
                 </Typography>
                 <Typography
