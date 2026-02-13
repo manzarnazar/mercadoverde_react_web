@@ -57,16 +57,16 @@ const Registration = ({ seller_app_download_section }) => {
           <Grid item xs={12} md={8.6} sx={{ textAlign: { xs: "center", md: "left" } }}>
             <Typography variant="h4" fontSize={{ xs: "18px", md: "30px" }} sx={{ fontWeight: "600" }}>
               <DollarSignHighlighter
-                text={seller_app_download_section?.download_seller_app_title ? t(seller_app_download_section.download_seller_app_title) : undefined}
+                text={seller_app_download_section?.download_seller_app_title}
                 theme={theme}
               />
             </Typography>
             <Typography my=".7rem" sx={{ maxWidth: "400px" }} >
-              {seller_app_download_section?.download_seller_app_sub_title ? t(seller_app_download_section.download_seller_app_sub_title) : ""}
+              {seller_app_download_section?.download_seller_app_sub_title}
             </Typography>
             <Link href={{ pathname: "/store-registration", query: { active: "active" } }} prefetch={false}>
               <Button variant="contained" sx={{ borderRadius: "10px", padding: "7px 16px",marginBottom:{xs:"1rem",sm:"0px"} }}>
-                {seller_app_download_section?.download_seller_app_content_button_title ? t(seller_app_download_section.download_seller_app_content_button_title) : t("Start Selling")}
+                {seller_app_download_section?.download_seller_app_content_button_title || "Start Selling"}
                 <ArrowForwardIcon sx={{ ml: 1, fontSize: "20px" }} />
               </Button>
             </Link>
@@ -77,10 +77,10 @@ const Registration = ({ seller_app_download_section }) => {
           <Stack alignItems="center" >
             <Box>
               <Typography fontSize={{ xs: "20px", md: "30px" }} fontWeight="600" lineHeight="1.4" textAlign={{ xs: "center", md: "left" }}>
-                {seller_app_download_section?.download_seller_app_links?.download_user_app_title ? t(seller_app_download_section.download_seller_app_links.download_user_app_title) : ""}
+                {seller_app_download_section?.download_seller_app_links?.download_user_app_title}
               </Typography>
               <Typography color={theme.palette.neutral[500]} fontSize="16px" textAlign={{ xs: "center", md: "left" }}>
-                {seller_app_download_section?.download_seller_app_links?.download_user_app_sub_title ? t(seller_app_download_section.download_seller_app_links.download_user_app_sub_title) : ""}
+                {seller_app_download_section?.download_seller_app_links?.download_user_app_sub_title}
               </Typography>
             </Box>
             <Stack width="100%" alignItems="center" direction={{ xs: "column", md: "row" }} gap="1rem" p={{ xs: "1rem", md: "1.3rem" }}

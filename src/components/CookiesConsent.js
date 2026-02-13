@@ -52,7 +52,7 @@ const CookiesConsent = ({ text }) => {
           justifyContent="space-between"
           spacing={2}
         >
-          <Typography>{text ? t(text) : ""}</Typography>
+          <Typography>{text}</Typography>
           <Stack direction="row" alignItems="center" spacing={2}>
             <Button id="cookies-deny-btn" variant="outline" color="primary" onClick={handleDeny}>
               {t("Deny")}

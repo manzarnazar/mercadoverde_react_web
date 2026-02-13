@@ -19,7 +19,7 @@ import { ImageContainer } from "../Registration";
 import CustomImageContainer from "components/CustomImageContainer";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import QRCodeClient from "../QRCodeClients";
-import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 import AppLinks from "components/footer/footer-middle/AppLinks";
 import DollarSignHighlighter from "components/DollarSignHighlighter";
 import Link from "next/link";
@@ -33,16 +33,7 @@ interface DeliveryManAppDownloadProps {
 const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
   deliveryManApp,
 }) => {
-  const { t } = useTranslation();
   const theme = useTheme();
-
-  const translateDeliveryHtml = (html: string) => {
-    if (!html) return "";
-    return html
-      .replace("Choose your ride – car, bike, or bicycle", t("Choose your ride – car, bike, or bicycle"))
-      .replace("Flexible hours that fit your lifestyle", t("Flexible hours that fit your lifestyle"))
-      .replace("Instant payouts & bonus opportunities", t("Instant payouts & bonus opportunities"));
-  };
 
   return (
     <Box
@@ -112,7 +103,7 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
               sx={{ fontWeight: "600" }}
             >
               <DollarSignHighlighter
-                text={deliveryManApp?.download_dm_app_title ? t(deliveryManApp.download_dm_app_title) : undefined}
+                text={deliveryManApp?.download_dm_app_title}
                 theme={theme}
               />
             </Typography>
@@ -123,7 +114,7 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
               paddingTop={{ xs: "10px", md: "0px" }}
               textAlign={{ xs: "center", md: "left" }}
               dangerouslySetInnerHTML={{
-                __html: deliveryManApp?.download_dm_app_sub_title ? translateDeliveryHtml(deliveryManApp.download_dm_app_sub_title) : "",
+                __html: deliveryManApp?.download_dm_app_sub_title,
               }}
             />
 
@@ -139,9 +130,8 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
                   marginTop: "10px",
                 }}
               >
-                {deliveryManApp?.download_dm_app_content_button_title
-                  ? t(deliveryManApp.download_dm_app_content_button_title)
-                  : t("Deliver More. Earn More.")}
+                {deliveryManApp?.download_dm_app_content_button_title ||
+                  "Start Selling"}
                 <ArrowForwardIcon sx={{ ml: 1, fontSize: "20px" }} />
               </Button>
             </Link>
@@ -166,14 +156,14 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
                 lineHeight="1.4"
                 textAlign={{ xs: "center" }}
               >
-                {deliveryManApp?.download_dm_app_button_title ? t(deliveryManApp.download_dm_app_button_title) : ""}
+                {deliveryManApp?.download_dm_app_button_title}
               </Typography>
               <Typography
                 color={theme.palette.neutral[500]}
                 fontSize="14px"
                 textAlign={{ xs: "center" }}
               >
-                {deliveryManApp?.download_dm_app_button_sub_title ? t(deliveryManApp.download_dm_app_button_sub_title) : ""}
+                {deliveryManApp?.download_dm_app_button_sub_title}
               </Typography>
             </Box>
             <Box

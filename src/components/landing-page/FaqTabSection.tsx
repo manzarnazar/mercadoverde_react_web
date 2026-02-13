@@ -120,7 +120,7 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
                             color: theme.palette.text.primary,
                         }}
                     >
-                        {faq_section?.faq_title ? t(faq_section.faq_title) : t("Frequently Asked Questions")}
+                        {faq_section?.faq_title}
                     </Typography>
                 </Box>
 

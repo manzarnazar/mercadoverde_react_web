@@ -24,20 +24,6 @@ const ComponentTwoContainer = styled(Box)(
 const AvailableZoneSection = ({ zoneSection }) => {
 	const theme = useTheme();
 	const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
-
-	const translateZoneDescription = (html) => {
-		if (!html) return "";
-		return html
-			.replace(
-				"We offer delivery services across a wide range of regions. To see if we deliver to your area, check our list of available delivery zones or use our delivery",
-				t("We offer delivery services across a wide range of regions. To see if we deliver to your area, check our list of available delivery zones or use our delivery")
-			)
-			.replace("25+ Active Zones", t("25+ Active Zones"))
-			.replace("Fast Coverage Expanding", t("Fast Coverage Expanding"))
-			.replace("Avg Delivery 30 Min", t("Avg Delivery 30 Min"))
-			.replace("Parcel, Grocery, Food & More", t("Parcel, Grocery, Food & More"));
-	};
-
 	const toolTipsContent = (zone) => {
 		return (
 			<>
@@ -113,7 +99,7 @@ const AvailableZoneSection = ({ zoneSection }) => {
 								component="h2"
 								align={isSmall ? "center" : "left"}
 							>
-								<DollarSignHighlighter text={zoneSection?.available_zone_title ? t(zoneSection.available_zone_title) : undefined} theme={theme} />
+								<DollarSignHighlighter text={zoneSection?.available_zone_title} theme={theme} />
 							</Typography>
 							<Typography
 								fontSize={{ xs: "12px", md: "16px" }}
@@ -121,7 +107,7 @@ const AvailableZoneSection = ({ zoneSection }) => {
 								color={theme.palette.neutral[400]}
 								paddingTop={isSmall ? "10px" : "0rem"}
 								align={isSmall ? "center" : "left"}
-								dangerouslySetInnerHTML={{ __html: translateZoneDescription(zoneSection?.available_zone_short_description) }}
+								dangerouslySetInnerHTML={{ __html: zoneSection?.available_zone_short_description }}
 							/>
 						</Box>
 					</Grid>

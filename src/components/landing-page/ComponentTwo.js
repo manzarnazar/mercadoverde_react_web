@@ -38,10 +38,10 @@ const ComponentTwo = ({ user_app_download_section }) => {
             <Stack gap={{ xs: ".5rem", md: '1.3rem' }} alignItems="center" >
               <Box>
                 <Typography fontSize={{ xs: "18px", md: "30px" }} marginBottom="10px" fontWeight="600" lineHeight="1.4" textAlign={{ xs: "center", md: "left" }}>
-                  {user_app_download_section?.download_user_app_title ? t(user_app_download_section.download_user_app_title) : ""}
+                  {user_app_download_section?.download_user_app_title}
                 </Typography>
                 <Typography color={theme.palette.neutral[500]} fontSize={{ xs: "13px", md: "16px" }} textAlign={{ xs: "center", md: "left" }}>
-                  {user_app_download_section?.download_user_app_sub_title ? t(user_app_download_section.download_user_app_sub_title) : ""}
+                  {user_app_download_section?.download_user_app_sub_title}
                 </Typography>
               </Box>
               <Stack width="100%" alignItems="center" direction={{ xs: "column", md: "row" }} gap="1rem" p="1.3rem"
@@ -110,7 +110,7 @@ const ComponentTwo = ({ user_app_download_section }) => {
           >
             <NextImage
               src={user_app_download_section?.download_user_app_image_full_url}
-              alt={t("banners")}
+              alt="banners"
               height={360}
               width={450}
               objectFit="cover"

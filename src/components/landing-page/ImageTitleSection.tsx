@@ -8,7 +8,6 @@ import {
 } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import NextImage from 'components/NextImage';
-import { useTranslation } from 'react-i18next';
 
 interface HighlightSectionData {
     highlight_section_status: number;
@@ -31,7 +30,8 @@ const ImageTitleSection: React.FC<ImageTitleSectionProps> = ({
     onButtonClick = () => { },
     highlight_section
 }) => {
-    const { t } = useTranslation();
+
+
     const theme = useTheme();
 
     // Use dynamic data if available, otherwise fallback to props/defaults
@@ -97,7 +97,7 @@ const ImageTitleSection: React.FC<ImageTitleSectionProps> = ({
                                         color: theme.palette.primary.contrastText,
                                     }}
                                 >
-                                    {dynamicTitle ? t(dynamicTitle) : ""}
+                                    {dynamicTitle}
                                 </Typography>
                                 <Typography
                                     textAlign={{ xs: "center", md: "left" }}
@@ -109,7 +109,7 @@ const ImageTitleSection: React.FC<ImageTitleSectionProps> = ({
                                         lineHeight: 1.4,
                                     }}
                                 >
-                                    {dynamicSubtitle ? t(dynamicSubtitle) : ""}
+                                    {dynamicSubtitle}
                                 </Typography>
                             </Box>
                         </Grid>

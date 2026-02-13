@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, Grid, Typography, Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { useTranslation } from 'react-i18next';
 import CustomContainer from 'components/container';
 
 // TypeScript interfaces
@@ -98,7 +97,9 @@ const StatsTitle = styled(Typography)(({ theme }) => ({
 }));
 
 const StatsSection: React.FC<StatsSectionProps> = ({ trustSectionData }) => {
-    const { t } = useTranslation();
+    // Default trust section data if none provided
+
+
     const trustData = trustSectionData
 
     if (trustData.trust_section_status !== 1) {
@@ -133,11 +134,11 @@ const StatsSection: React.FC<StatsSectionProps> = ({ trustSectionData }) => {
                             </IconContainer>
                             <ContentContainer>
                                 <StatsNumber>
-                                    {t(card.title)}
+                                    {card.title}
                                 </StatsNumber>
                                 {card.sub_title && (
                                     <StatsTitle variant="body2">
-                                        {t(card.sub_title)}
+                                        {card.sub_title}
                                     </StatsTitle>
                                 )}
                             </ContentContainer>
