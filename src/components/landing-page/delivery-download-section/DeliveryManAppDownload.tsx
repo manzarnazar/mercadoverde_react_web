@@ -36,11 +36,13 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
 
-  const deliveryBullets = [
-    t("Horarios flexibles que se adaptan a ti"),
-    t("Pagos rápidos y ganancias transparentes"),
-    t("Entregas cortas en tu ciudad"),
-  ];
+  const translateDeliveryHtml = (html: string) => {
+    if (!html) return "";
+    return html
+      .replace("Choose your ride – car, bike, or bicycle", t("Choose your ride – car, bike, or bicycle"))
+      .replace("Flexible hours that fit your lifestyle", t("Flexible hours that fit your lifestyle"))
+      .replace("Instant payouts & bonus opportunities", t("Instant payouts & bonus opportunities"));
+  };
 
   return (
     <Box
@@ -110,7 +112,7 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
               sx={{ fontWeight: "600" }}
             >
               <DollarSignHighlighter
-                text={t("Entrega más. Gana más.")}
+                text={deliveryManApp?.download_dm_app_title ? t(deliveryManApp.download_dm_app_title) : undefined}
                 theme={theme}
               />
             </Typography>
@@ -120,43 +122,10 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
               color={theme.palette.neutral[400]}
               paddingTop={{ xs: "10px", md: "0px" }}
               textAlign={{ xs: "center", md: "left" }}
-            >
-              {t("Únete como repartidor en Mercado Verde y convierte cada entrega en ingresos. Trabaja a tu ritmo y gana todos los días.")}
-            </Typography>
-            <Typography
-              fontSize={{ xs: "12px", md: "15px" }}
-              color={theme.palette.neutral[500]}
-              paddingTop={{ xs: "8px", md: "6px" }}
-              textAlign={{ xs: "center", md: "left" }}
-            >
-              {t("Entregas locales, pedidos claros y pagos confiables, todo desde una sola app.")}
-            </Typography>
-            <Typography
-              component="p"
-              fontSize={{ xs: "14px", md: "16px" }}
-              fontWeight="600"
-              color={theme.palette.neutral[1000]}
-              paddingTop={{ xs: "14px", md: "12px" }}
-              textAlign={{ xs: "center", md: "left" }}
-            >
-              ✅ {t("¿Por qué repartir con Mercado Verde?")}
-            </Typography>
-            <List dense disablePadding sx={{ pt: 0.5, listStyle: "none" }}>
-              {deliveryBullets.map((bullet, index) => (
-                <ListItem key={index} disablePadding sx={{ alignItems: "flex-start", py: 0.5 }}>
-                  <ListItemIcon sx={{ minWidth: 28, mt: 0.25 }}>
-                    <CheckCircle sx={{ fontSize: 18, color: theme.palette.primary.main }} />
-                  </ListItemIcon>
-                  <ListItemText
-                    primary={bullet}
-                    primaryTypographyProps={{
-                      fontSize: { xs: "13px", md: "15px" },
-                      color: theme.palette.neutral[600],
-                    }}
-                  />
-                </ListItem>
-              ))}
-            </List>
+              dangerouslySetInnerHTML={{
+                __html: deliveryManApp?.download_dm_app_sub_title ? translateDeliveryHtml(deliveryManApp.download_dm_app_sub_title) : "",
+              }}
+            />
 
             <Link
               href={{ pathname: "/deliveryman-registration" }}
@@ -172,7 +141,7 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
               >
                 {deliveryManApp?.download_dm_app_content_button_title
                   ? t(deliveryManApp.download_dm_app_content_button_title)
-                  : t("Start Earning")}
+                  : t("Deliver More. Earn More.")}
                 <ArrowForwardIcon sx={{ ml: 1, fontSize: "20px" }} />
               </Button>
             </Link>
@@ -197,14 +166,14 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
                 lineHeight="1.4"
                 textAlign={{ xs: "center" }}
               >
-                {t("Descarga la app del repartidor")}
+                {deliveryManApp?.download_dm_app_button_title ? t(deliveryManApp.download_dm_app_button_title) : ""}
               </Typography>
               <Typography
                 color={theme.palette.neutral[500]}
                 fontSize="14px"
                 textAlign={{ xs: "center" }}
               >
-                {t("Toma el control de tus ganancias")}
+                {deliveryManApp?.download_dm_app_button_sub_title ? t(deliveryManApp.download_dm_app_button_sub_title) : ""}
               </Typography>
             </Box>
             <Box

@@ -65,8 +65,8 @@ const IconContainer = styled(Box)(({ theme }) => ({
 
 const ContentContainer = styled(Stack)({
     flex: 1,
-    minWidth: 0,
     width: '100%',
+    overflow: 'hidden',
 });
 
 const StatsNumber = styled(Typography)(({ theme }) => ({
@@ -75,6 +75,9 @@ const StatsNumber = styled(Typography)(({ theme }) => ({
     color: theme.palette.text.primary,
     lineHeight: 1.4,
     width: '100%',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
     [theme.breakpoints.down('sm')]: {
         fontSize: '16px',
     },
@@ -86,9 +89,9 @@ const StatsTitle = styled(Typography)(({ theme }) => ({
     textTransform: 'uppercase',
     letterSpacing: '0.5px',
     width: '100%',
-    whiteSpace: 'normal',
-    wordBreak: 'break-word',
-    lineHeight: 1.3,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
     [theme.breakpoints.down('sm')]: {
         fontSize: '11px',
     },
@@ -108,7 +111,7 @@ const StatsSection: React.FC<StatsSectionProps> = ({ trustSectionData }) => {
 
     return (
         <CustomContainer maxWidth="lg">
-            <Grid container spacing={{ xs: 1, sm: 3 }} pt={{ xs: "1rem", md: "3.5rem" }} pb={{ xs: "1.5rem", md: "3rem" }}>
+            <Grid container spacing={{ xs: 1, sm: 3 }} pt={{ xs: "1rem", md: "3.5rem" }}>
                 {activeCards.map((card: TrustCard, index: number) => (
                     <Grid item xs={6} sm={6} md={3} key={index}>
                         <StatsCard>

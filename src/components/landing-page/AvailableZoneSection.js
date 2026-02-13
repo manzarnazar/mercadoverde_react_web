@@ -11,7 +11,7 @@ import {
 import { Stack } from "@mui/system";
 import CustomContainer from "components/container";
 import DollarSignHighlighter from "components/DollarSignHighlighter";
-import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 
 const ComponentTwoContainer = styled(Box)(
 	({ theme, paddingTop, paddingBottom }) => ({
@@ -23,7 +23,6 @@ const ComponentTwoContainer = styled(Box)(
 );
 const AvailableZoneSection = ({ zoneSection }) => {
 	const theme = useTheme();
-	const { t } = useTranslation();
 	const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
 
 	const translateZoneDescription = (html) => {

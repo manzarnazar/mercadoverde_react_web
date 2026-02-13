@@ -10,7 +10,7 @@ import { alpha, Box } from "@mui/system";
 import CustomImageContainer from "../CustomImageContainer";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import QRCodeClient from "./QRCodeClients";
-import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 import AppLinks from "components/footer/footer-middle/AppLinks";
 import DollarSignHighlighter from "components/DollarSignHighlighter";
 import Link from "next/link";
@@ -32,7 +32,6 @@ export const ImageContainer = styled(Box)(({ theme }) => ({
 
 const Registration = ({ seller_app_download_section }) => {
   const theme = useTheme();
-  const { t } = useTranslation();
   return (
     <Box sx={{
       p: { xs: "16px", md: "30px" },
@@ -58,7 +57,7 @@ const Registration = ({ seller_app_download_section }) => {
           <Grid item xs={12} md={8.6} sx={{ textAlign: { xs: "center", md: "left" } }}>
             <Typography variant="h4" fontSize={{ xs: "18px", md: "30px" }} sx={{ fontWeight: "600" }}>
               <DollarSignHighlighter
-                text={t("Start Selling with 6amMart")}
+                text={seller_app_download_section?.download_seller_app_title ? t(seller_app_download_section.download_seller_app_title) : undefined}
                 theme={theme}
               />
             </Typography>
@@ -76,6 +75,14 @@ const Registration = ({ seller_app_download_section }) => {
         </Grid>
         <Grid item xs={12} md={5} alignItems="center" spacing={2} sx={{}}>
           <Stack alignItems="center" >
+            <Box>
+              <Typography fontSize={{ xs: "20px", md: "30px" }} fontWeight="600" lineHeight="1.4" textAlign={{ xs: "center", md: "left" }}>
+                {seller_app_download_section?.download_seller_app_links?.download_user_app_title ? t(seller_app_download_section.download_seller_app_links.download_user_app_title) : ""}
+              </Typography>
+              <Typography color={theme.palette.neutral[500]} fontSize="16px" textAlign={{ xs: "center", md: "left" }}>
+                {seller_app_download_section?.download_seller_app_links?.download_user_app_sub_title ? t(seller_app_download_section.download_seller_app_links.download_user_app_sub_title) : ""}
+              </Typography>
+            </Box>
             <Stack width="100%" alignItems="center" direction={{ xs: "column", md: "row" }} gap="1rem" p={{ xs: "1rem", md: "1.3rem" }}
               backgroundColor={alpha(theme.palette.neutral[200], .5)} border="1px solid"
               borderRadius="1rem"
@@ -114,10 +121,10 @@ const Registration = ({ seller_app_download_section }) => {
               </Box>
               <Box >
                 <Typography color={theme.palette.neutral[1000]} textAlign="center" fontSize="18px" fontWeight="500" >
-                  {t("Descarga la app para proveedores")}
+                  {t("Download the Customer App")}
                 </Typography>
                 <Typography marginBottom={{ xs: ".6rem", md: "1rem" }} textAlign="center" color={theme.palette.neutral[500]} fontSize="14px" >
-                  {t("Gestiona tus productos, pedidos y ventas desde la app")}
+                  {t("Smart shopping starts here.")}
                 </Typography>
                 <AppLinks landingPageData={{
                   app_store_link: seller_app_download_section?.download_seller_app_links?.apple_store_url,

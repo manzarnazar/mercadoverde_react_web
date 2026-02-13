@@ -15,7 +15,7 @@ import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { t } from 'i18next';
 import faqImage from "../../../public/landingpage/Question mark.svg"
 
 interface FaqItem {
@@ -38,7 +38,6 @@ interface FaqTabSectionProps {
 
 const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
     const theme = useTheme();
-    const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState(0);
     const [expandedAccordion, setExpandedAccordion] = useState<number | false>(false);
 
@@ -207,7 +206,7 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
                                                 : theme.palette.text.primary,
                                     }}
                                 >
-                                    {t(faq.question)}
+                                    {faq.question}
                                 </Typography>
                             </AccordionSummary>
 
@@ -219,7 +218,7 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
                                 }}
                             >
                                 <Typography sx={{ fontSize: '0.9rem', color: theme.palette.text.secondary }}>
-                                    {t(faq.answer)}
+                                    {faq.answer}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>

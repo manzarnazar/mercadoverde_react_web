@@ -11,7 +11,7 @@ import {
 import CustomContainer from "../container";
 import DownloadApps from "./DownloadApps";
 import SolutionSvg from "./SolutionSvg";
-import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 import QRCodeClient from "./QRCodeClients";
 import AppLinks from "components/footer/footer-middle/AppLinks";
 import NextImage from "components/NextImage";
@@ -30,7 +30,6 @@ export const ComponentTwoContainer = styled(Box)(
 
 const ComponentTwo = ({ user_app_download_section }) => {
   const theme = useTheme();
-  const { t } = useTranslation();
   return (
     <>
       <CustomContainer>
@@ -39,13 +38,10 @@ const ComponentTwo = ({ user_app_download_section }) => {
             <Stack gap={{ xs: ".5rem", md: '1.3rem' }} alignItems="center" >
               <Box>
                 <Typography fontSize={{ xs: "18px", md: "30px" }} marginBottom="10px" fontWeight="600" lineHeight="1.4" textAlign={{ xs: "center", md: "left" }}>
-                  {t("Tu Mercado Verde, en una sola app")}
-                </Typography>
-                <Typography color={theme.palette.neutral[500]} fontSize={{ xs: "13px", md: "16px" }} textAlign={{ xs: "center", md: "left" }} marginBottom="8px">
-                  {t("Las compras conscientes empiezan aquí.")}
+                  {user_app_download_section?.download_user_app_title ? t(user_app_download_section.download_user_app_title) : ""}
                 </Typography>
                 <Typography color={theme.palette.neutral[500]} fontSize={{ xs: "13px", md: "16px" }} textAlign={{ xs: "center", md: "left" }}>
-                  {t("Mercado Verde te conecta con marcas y comercios responsables para que compres fácil, seguro, sin complicaciones y desde cualquier lugar.")}
+                  {user_app_download_section?.download_user_app_sub_title ? t(user_app_download_section.download_user_app_sub_title) : ""}
                 </Typography>
               </Box>
               <Stack width="100%" alignItems="center" direction={{ xs: "column", md: "row" }} gap="1rem" p="1.3rem"
@@ -84,7 +80,7 @@ const ComponentTwo = ({ user_app_download_section }) => {
                     {t("Download the Customer App")}
                   </Typography>
                   <Typography marginBottom="1rem" textAlign="center" color={theme.palette.neutral[500]} fontSize="14px" >
-                    {t("Descubre, selecciona, paga y recibe productos desde tu celular")}
+                    {t("Smart shopping starts here.")}
                   </Typography>
                   <AppLinks landingPageData={{
                     app_store_link: user_app_download_section?.download_user_app_links?.apple_store_url,

@@ -19,7 +19,6 @@ import "slick-carousel/slick/slick-theme.css";
 import FormatQuoteOutlinedIcon from '@mui/icons-material/FormatQuoteOutlined';
 import MapModal from "components/Map/MapModal";
 import { useGeolocated } from "react-geolocated";
-import { useTranslation } from "react-i18next";
 import DollarSignHighlighter from 'components/DollarSignHighlighter';
 
 const testimonialData = [
@@ -131,7 +130,6 @@ const TestimonialCard = ({ testimonial, }) => {
 
 const Testimonials = ({ testimonial_section, handleOrderNow }) => {
 	const theme = useTheme();
-	const { t } = useTranslation();
 	const sliderRef = useRef(null);
 	const data = testimonial_section?.testimonial_list || testimonialData;
 
@@ -196,7 +194,7 @@ const Testimonials = ({ testimonial_section, handleOrderNow }) => {
 								color: theme.palette.text.primary
 							}}
 						>
-							<DollarSignHighlighter text={testimonial_section?.testimonial_title ? t(testimonial_section.testimonial_title) : undefined} theme={theme} />
+							<DollarSignHighlighter text={testimonial_section?.testimonial_title} theme={theme} />
 
 						</Typography>
 						<Typography
@@ -207,10 +205,10 @@ const Testimonials = ({ testimonial_section, handleOrderNow }) => {
 								lineHeight: 1.6
 							}}
 						>
-							{testimonial_section?.testimonial_sub_title ? t(testimonial_section.testimonial_sub_title) : ""}
+							{testimonial_section?.testimonial_sub_title}
 						</Typography>
 						<Button onClick={handleOrderNow} variant='contained' sx={{ mt: { xs: "10px", md: "1rem" } }}>
-							{testimonial_section?.testimonial_button_title ? t(testimonial_section.testimonial_button_title) : ""}
+							{testimonial_section?.testimonial_button_title}
 						</Button>
 					</Box>
 				</Grid>

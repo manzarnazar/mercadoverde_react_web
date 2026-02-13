@@ -76,7 +76,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
                 lineHeight: 1.2,
               }}
             >
-              <DollarSignHighlighter theme={theme} text={t("Marketplace legal")} />
+              <DollarSignHighlighter theme={theme} text={landingPageDataheroSection?.header_title ? t(landingPageDataheroSection.header_title) : undefined} />
 
             </Typography>
             <Typography
@@ -89,7 +89,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
                 lineHeight: 1.2,
               }}
             >
-              {t("De productos naturales y de bienestar")}
+              {landingPageDataheroSection?.header_sub_title ? t(landingPageDataheroSection.header_sub_title) : ""}
             </Typography>
           </CustomStackFullWidth>
           <Box sx={{ marginTop: { xs: "1rem", md: "1.5rem" }, width: "100%", marginInline: "auto" }}>
@@ -105,7 +105,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
 
               }}
             >
-              {t("Compra, vende y descubre el mercado en un entorno seguro y confiable")}
+              {landingPageDataheroSection?.header_tag_line ? t(landingPageDataheroSection.header_tag_line) : ""}
             </Typography>
             <HeroTitleSection
               landingPageData={landingPageDataheroSection}
