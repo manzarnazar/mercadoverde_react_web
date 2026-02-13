@@ -367,7 +367,7 @@ export const CustomImageContainerStyled = styled(Box)(
 		},
 		"& img": {
 			width: "100%",
-			height: "100%",
+			height: height === "auto" ? "auto" : "100%",
 			objectFit: objectfit ? objectfit : "cover",
 			objectPosition: "50% 50%",
 			borderRadius: border_radius,

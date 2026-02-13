@@ -1,7 +1,8 @@
 import usFlag from "./assets/us.svg";
-import arabicFlag from "./assets/arabic-flag-svg.svg";
-import spain from "./assets/spain.png";
-import bangladesh from "./assets/bangladesh.png";
+
+// Mexican flag (used for Spanish) - from CDN so no local asset needed
+const MEXICO_FLAG_URL = "https://flagcdn.com/w40/mx.png";
+
 export const languageList = [
   {
     languageName: "English",
@@ -9,22 +10,10 @@ export const languageList = [
     countryCode: "US",
     countryFlag: usFlag.src,
   },
-  // {
-  //   languageName: "Spanish",
-  //   languageCode: "es",
-  //   countryCode: "es",
-  //   countryFlag: spain.src,
-  // },
   {
-    languageName: "Arabic",
-    languageCode: "ar",
-    countryCode: "SA",
-    countryFlag: arabicFlag.src,
+    languageName: "Spanish",
+    languageCode: "es",
+    countryCode: "MX",
+    countryFlag: MEXICO_FLAG_URL,
   },
-  // {
-  //   languageName: "Bengali",
-  //   languageCode: "bn",
-  //   countryCode: "BN",
-  //   countryFlag: bangladesh.src,
-  // },
 ];

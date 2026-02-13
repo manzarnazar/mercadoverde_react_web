@@ -30,7 +30,7 @@ export const ImageContainer = styled(Box)(({ theme }) => ({
 }));
 
 
-const Registration = ({ seller_app_download_section }) => {
+const Registration = ({ seller_app_download_section, user_app_download_section }) => {
   const theme = useTheme();
   return (
     <Box sx={{
@@ -75,14 +75,14 @@ const Registration = ({ seller_app_download_section }) => {
         </Grid>
         <Grid item xs={12} md={5} alignItems="center" spacing={2} sx={{}}>
           <Stack alignItems="center" >
-            <Box>
+            {/* <Box>
               <Typography fontSize={{ xs: "20px", md: "30px" }} fontWeight="600" lineHeight="1.4" textAlign={{ xs: "center", md: "left" }}>
-                {seller_app_download_section?.download_seller_app_links?.download_user_app_title}
+                {user_app_download_section?.download_user_app_button_title ?? t("Download the Customer App")}
               </Typography>
               <Typography color={theme.palette.neutral[500]} fontSize="16px" textAlign={{ xs: "center", md: "left" }}>
-                {seller_app_download_section?.download_seller_app_links?.download_user_app_sub_title}
+                {user_app_download_section?.download_user_app_button_sub_title ?? t("Smart shopping starts here.")}
               </Typography>
-            </Box>
+            </Box> */}
             <Stack width="100%" alignItems="center" direction={{ xs: "column", md: "row" }} gap="1rem" p={{ xs: "1rem", md: "1.3rem" }}
               backgroundColor={alpha(theme.palette.neutral[200], .5)} border="1px solid"
               borderRadius="1rem"
@@ -121,10 +121,10 @@ const Registration = ({ seller_app_download_section }) => {
               </Box>
               <Box >
                 <Typography color={theme.palette.neutral[1000]} textAlign="center" fontSize="18px" fontWeight="500" >
-                  {t("Download the Customer App")}
+                  {user_app_download_section?.download_user_app_button_title ?? t("Download the Customer App")}
                 </Typography>
                 <Typography marginBottom={{ xs: ".6rem", md: "1rem" }} textAlign="center" color={theme.palette.neutral[500]} fontSize="14px" >
-                  {t("Smart shopping starts here.")}
+                  {user_app_download_section?.download_user_app_button_sub_title ?? t("Smart shopping starts here.")}
                 </Typography>
                 <AppLinks landingPageData={{
                   app_store_link: seller_app_download_section?.download_seller_app_links?.apple_store_url,

@@ -77,10 +77,10 @@ const ComponentTwo = ({ user_app_download_section }) => {
                 </Box>
                 <Box>
                   <Typography color={theme.palette.neutral[1000]} textAlign="center" fontSize="18px" fontWeight="500" >
-                    {t("Download the Customer App")}
+                    {user_app_download_section?.download_user_app_button_title ?? t("Download the Customer App")}
                   </Typography>
                   <Typography marginBottom="1rem" textAlign="center" color={theme.palette.neutral[500]} fontSize="14px" >
-                    {t("Smart shopping starts here.")}
+                    {user_app_download_section?.download_user_app_button_sub_title ?? t("Smart shopping starts here.")}
                   </Typography>
                   <AppLinks landingPageData={{
                     app_store_link: user_app_download_section?.download_user_app_links?.apple_store_url,

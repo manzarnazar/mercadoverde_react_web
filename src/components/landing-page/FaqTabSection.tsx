@@ -268,7 +268,7 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
                     </Stack>
 
                     <Button variant="contained" color="primary" sx={{ textTransform: 'none' }}>
-                        <Link href={`tel:${global?.phone}`} style={{ color: "white", textDecoration: 'none' }}>
+                        <Link href="https://www.instagram.com/a.canna.mex" target="_blank" rel="noopener noreferrer" style={{ color: "white", textDecoration: 'none' }}>
                             {t('Contact Us')}
                         </Link>
                     </Button>

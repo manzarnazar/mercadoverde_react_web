@@ -33,18 +33,18 @@ const DiscountBanner = ({ bannerImage, isSmall }) => {
           <Box
             sx={{
               width: "100%",
-              height: "150px",
+              height: "auto",
               borderRadius: "5px",
-              marginBottom: "40px ",
+              marginBottom: "40px",
               marginTop: "45px",
             }}
           >
             <CustomImageContainer
               src={bannerImage}
               alt="banner"
-              height="100%"
+              height="auto"
               width="100%"
-              obejctfit="contained"
+              objectfit="contain"
               borderRadius="15px"
             />
           </Box>

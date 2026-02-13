@@ -3,7 +3,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { ListItemIcon, MenuItem, Stack, Typography } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import eng from "../../../../public/landingpage/us.svg";
-import arabicImg from "../../../../public/landingpage/arabic-flag-svg.svg";
+
+const SPANISH_FLAG_URL = "https://flagcdn.com/w40/mx.png";
+const getFlagSrc = (lang) => (lang === "es" ? SPANISH_FLAG_URL : eng.src);
 
 import { useSelector } from "react-redux";
 import { toast } from "react-hot-toast";
@@ -72,17 +74,11 @@ const CustomLanguage = ({ formmobilemenu }) => {
     setLanguage(lan);
 
     localStorage.setItem("language-setting", JSON.stringify(lan));
-    if (lan === "en") {
-      saveSettings({
-        ...values,
-        direction: "ltr",
-      });
-    } else {
-      saveSettings({
-        ...values,
-        direction: "rtl",
-      });
-    }
+    // English and Spanish both use LTR
+    saveSettings({
+      ...values,
+      direction: "ltr",
+    });
     toast.success(t("Language changed"));
 
     window.location.reload();
@@ -105,7 +101,7 @@ const CustomLanguage = ({ formmobilemenu }) => {
             <Image
               width={20}
               height={21}
-              src={language === "en" ? eng.src : arabicImg.src}
+              src={getFlagSrc(language)}
               alt="Language Image"
               priority={true}
             />
@@ -118,7 +114,7 @@ const CustomLanguage = ({ formmobilemenu }) => {
         }
       >
         <Typography color={theme.palette.neutral[1000]}>
-          {language === "en" ? "English" : "Arabic"}
+          {language === "es" ? "Spanish" : "English"}
         </Typography>
       </TopBarButton>
       <StyledMenu
@@ -144,11 +140,11 @@ const CustomLanguage = ({ formmobilemenu }) => {
           >
             <ListItemIcon>
               <Image
-                  width={20}
-                  height={21}
-                  src={language === "en" ? eng.src : arabicImg.src}
-                  alt="Language Image"
-                  priority={true}
+                width={20}
+                height={21}
+                src={getFlagSrc(lan.key)}
+                alt="Language Image"
+                priority={true}
               />
             </ListItemIcon>
             {lan.value}

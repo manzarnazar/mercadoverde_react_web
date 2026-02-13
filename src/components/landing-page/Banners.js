@@ -9,6 +9,7 @@ import {
 import CustomImageContainer from "../CustomImageContainer";
 import CustomContainer from "../container";
 import NextImage from "components/NextImage";
+import { ensureHttps } from "utils/CustomFunctions";
 
 const Banners = ({ promotionalBanner, isSmall, feature }) => {
   const infiniteManage = () => {
@@ -56,29 +57,24 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
                 border: (theme) =>
                   `0.828571px solid ${alpha(theme.palette.primary.main, 0.15)}`,
                 position: "relative",
-
-                width: { sm: "100%", md: "590px" },
                 borderRadius: "20px",
                 overflow: "hidden",
-                aspectRatio: "3/1",
-                "img": {
-                  height: "100%",
+                lineHeight: 0,
+                "& img": {
+                  display: "block",
                   maxWidth: "100%",
-                  width: "100%",
-
-
-                  // border: "1px solid"
-                }
+                  height: "auto",
+                  width: "auto",
+                  objectFit: "contain",
+                },
               }}
             >
-              <NextImage
-                src={item}
+              <img
+                src={ensureHttps(item)}
                 alt="banners"
-                height={173}
-                width={590}
-                objectFit="cover"
-                borderRadius="20px"
-                aspectRatio="3/1"
+                loading="lazy"
+                decoding="async"
+                style={{ borderRadius: "20px" }}
               />
             </Box>
           );
@@ -130,8 +126,8 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
                 <NextImage
                   src={item}
                   alt="banners"
-                  height={200}
-                  width={590}
+                  height={300}
+                  width={640}
                   objectFit="cover"
                   borderRadius="20px"
 
