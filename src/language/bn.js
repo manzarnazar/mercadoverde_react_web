@@ -626,6 +626,7 @@ export const bengali = {
   "Cancellation Policy": "سياسة الإلغاء",
   "Refund Policy": "سياسة الاسترجاع",
   "Shipping Policy": "سياسة الشحن",
+  "Exchange & Warranty Policy": "سياسة التبديل والضمان",
   "(required)": "(مطلوب)",
   "(optional)": "(اختياري)",
   "Add Ons (Optional)": "إضافات (اختياري)",

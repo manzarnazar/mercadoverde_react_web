@@ -73,6 +73,17 @@ const FooterBottomItems = ({ configData,handleClickToRoute }) => {
                     {t("Shipping Policy")}
                 </Typography>
             )}
+            <Typography
+                onClick={() => handleClickToRoute("/exchange-warranty-policy")}
+                sx={{
+                    cursor: "pointer",
+                    "&:hover": {
+                        color: theme.palette.primary.main,
+                    },
+                }}
+            >
+                {t("Exchange & Warranty Policy")}
+            </Typography>
         </CustomStackFullWidth>
     )
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import { Grid } from "@mui/material";
+import { Grid, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import H1 from "../typographies/H1";
 import { CustomStackFullWidth } from "../../styled-components/CustomStyles.style";
@@ -14,7 +14,7 @@ export const PolicyShimmer = () => (
   </CustomStackFullWidth>
 );
 const PolicyPage = (props) => {
-  const { title, data, isFetching, banner } = props;
+  const { title, data, isFetching, banner, titleHeading } = props;
   return (
     <CustomContainer>
       <Box minHeight="80vh">
@@ -27,16 +27,29 @@ const PolicyPage = (props) => {
             justifyContent="center"
             sx={{ mt: 6,mb: 6 }}
           >
-            <H1
-              text={title}
-              sx={
-                banner
-                  ? { fontSize: { xs: "24px", md: "36px", mb: 6 } }
-                  : undefined
-
-                  
-              }
-            />
+            {titleHeading === "h2" ? (
+              <Typography
+                component="h2"
+                fontWeight={700}
+                textAlign="center"
+                sx={{
+                  fontSize: { xs: "15px", md: "22px" },
+                  lineHeight: { xs: "10px", md: "30px" },
+                  ...(banner ? { fontSize: { xs: "24px", md: "36px" }, mb: 6 } : {}),
+                }}
+              >
+                {title}
+              </Typography>
+            ) : (
+              <H1
+                text={title}
+                sx={
+                  banner
+                    ? { fontSize: { xs: "24px", md: "36px", mb: 6 } }
+                    : undefined
+                }
+              />
+            )}
           </Grid>
           {banner && (
             <Grid item md={12} xs={12} sx={{ display: "flex", justifyContent: "center", mt: 1.5, mb: 0.25 }}>

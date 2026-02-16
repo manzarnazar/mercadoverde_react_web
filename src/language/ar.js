@@ -875,6 +875,7 @@ export const arabic = {
 	"can not remain without selection.": "لا يمكن أن تبقى بدون اختيار.",
 	"Refund Policy": "سياسة الاسترجاع",
 	"Shipping Policy": "سياسة الشحن",
+	"Exchange & Warranty Policy": "سياسة التبديل والضمان",
 	"Cancellation Policy": "سياسة الإلغاء",
 	"This Variation needs to be selected in between minimum":
 		"يجب اختيار هذا الاختلاف بين الحد الأدنى",

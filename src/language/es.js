@@ -106,6 +106,7 @@ const spanish = {
   "Cancel": "Cancelar",
   "Cancel Order": "Cancelar pedido",
   "Cancellation Policy": "Política de cancelación",
+  "Exchange & Warranty Policy": "Política de Cambios y Garantía",
   "Card Number": "Número de tarjeta",
   "Cart": "Carrito",
   "Cart is Empty": "El carrito está vacío",

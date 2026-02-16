@@ -1142,6 +1142,7 @@ export const english = {
   "Sharing your accurate location enhances precision in search results and delivery estimates, ensures effortless order delivery.": "Sharing your accurate location enhances precision in search results and delivery estimates, ensures effortless order delivery.",
   "Shipping Address": "Shipping Address",
   "Shipping Policy": "Shipping Policy",
+  "Exchange & Warranty Policy": "Exchange & Warranty Policy",
   "Shipping address": "Shipping address",
   "Shipping policy": "Shipping policy",
   "Shop Now": "Shop Now",
