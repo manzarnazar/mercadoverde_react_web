@@ -6,7 +6,6 @@ import {
   store_registration,
 } from "../../../ApiRoutes";
 import MainApi from "../../../MainApi";
-import dayjs from "dayjs";
 const postData = async (storeData) => {
   const translationsR = [];
   for (const [locale, name] of Object.entries(storeData.restaurant_name)) {
@@ -42,16 +41,15 @@ const postData = async (storeData) => {
       : [],
   };
 
-// ✅ Conditionally add TIN-related fields only if they exist
-  if (storeData?.tin || storeData?.tin_expire_date || storeData?.tin_certificate_image) {
+  if (storeData?.tin || storeData?.tin_certificate_image || storeData?.cofepris_document_image) {
     finalData = {
       ...finalData,
       ...(storeData?.tin && { tin: storeData.tin }),
-      ...(storeData?.tin_expire_date && {
-        tin_expire_date: dayjs(storeData.tin_expire_date).format("YYYY-MM-DD"),
-      }),
       ...(storeData?.tin_certificate_image && {
         tin_certificate_image: storeData.tin_certificate_image,
+      }),
+      ...(storeData?.cofepris_document_image && {
+        cofepris_document_image: storeData.cofepris_document_image,
       }),
     };
   }

@@ -9,14 +9,10 @@ import {
     Button,
     Stack
 } from '@mui/material';
-import PersonIcon from '@mui/icons-material/Person';
-import StorefrontIcon from '@mui/icons-material/Storefront';
-import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import Link from 'next/link';
 import { t } from 'i18next';
-import faqImage from "../../../public/landingpage/Question mark.svg"
 
 interface FaqItem {
     id: number;
@@ -62,10 +58,12 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
     // Build dynamic tabs
     const tabs = [];
 
+    const tabIconSize = { width: 28, height: 28 };
+
     if (dynamicCustomerFaqs?.length) {
         tabs.push({
             label: "I'm a Customer",
-            icon: <PersonIcon />,
+            icon: <img src="/static/faq-customer.png" alt="" style={{ width: tabIconSize.width, height: tabIconSize.height, objectFit: 'contain' }} />,
             type: "customer"
         });
     }
@@ -73,7 +71,7 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
     if (dynamicSellerFaqs?.length) {
         tabs.push({
             label: "I'm a Seller",
-            icon: <StorefrontIcon />,
+            icon: <img src="/static/faq-seller.png" alt="" style={{ width: tabIconSize.width, height: tabIconSize.height, objectFit: 'contain' }} />,
             type: "restaurant"
         });
     }
@@ -81,7 +79,7 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
     if (dynamicDriverFaqs?.length) {
         tabs.push({
             label: "I'm a Rider",
-            icon: <DirectionsCarIcon />,
+            icon: <img src="/static/faq-rider.png" alt="" style={{ width: tabIconSize.width, height: tabIconSize.height, objectFit: 'contain' }} />,
             type: "deliveryman"
         });
     }
@@ -236,25 +234,35 @@ const FaqTabSection: React.FC<FaqTabSectionProps> = ({ faq_section }) => {
                         mx: 'auto',
                         mt: '30px',
                         backgroundColor: theme.palette.neutral[200],
-                        px: { xs: "12px", md: "20px" },
-                        py: '15px',
+                        px: { xs: "16px", md: "24px" },
+                        py: { xs: '24px', md: '32px' },
                         borderRadius: '10px',
                     }}
                 >
                     <Stack direction="row" alignItems="center" spacing={2}>
                         <Box
                             sx={{
-                                backgroundColor: theme.palette.neutral[100],
-                                padding: '3px',
+                                backgroundColor: '#fff',
+                                padding: '2px',
                                 borderRadius: '50%',
-                                width: { xs: '30px', md: '40px' },
-                                height: { xs: '30px', md: '40px' },
+                                width: { xs: '56px', md: '90px' },
+                                height: { xs: '56px', md: '90px' },
                                 display: 'flex',
                                 justifyContent: 'center',
                                 alignItems: 'center',
                             }}
                         >
-                            <img src={faqImage.src} alt="FAQ" style={{ width: '100%' }} />
+                            <img
+                                src="/static/446540067_2120462348321792_7675024005855020610_n.jpg"
+                                alt="Contact"
+                                style={{
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'contain',
+                                    objectPosition: 'center',
+                                    borderRadius: '50%',
+                                }}
+                            />
                         </Box>
 
                         <Box>

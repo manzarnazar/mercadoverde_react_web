@@ -14,22 +14,57 @@ export const PolicyShimmer = () => (
   </CustomStackFullWidth>
 );
 const PolicyPage = (props) => {
-  const { title, data, isFetching } = props;
+  const { title, data, isFetching, banner } = props;
   return (
     <CustomContainer>
       <Box minHeight="80vh">
-        <Grid container item md={12} xs={12} spacing={3} mt="1rem">
+        <Grid container item md={12} xs={12} spacing={0} mt={0}>
           <Grid
             item
             md={12}
             xs={12}
             alignItems="center"
             justifyContent="center"
+            sx={{ mt: 6,mb: 6 }}
           >
-            <H1 text={title} />
+            <H1
+              text={title}
+              sx={
+                banner
+                  ? { fontSize: { xs: "24px", md: "36px", mb: 6 } }
+                  : undefined
+
+                  
+              }
+            />
           </Grid>
-          <Grid item md={12} xs={12} sx={{ paddingBottom: "50px" }}>
-            <Box>
+          {banner && (
+            <Grid item md={12} xs={12} sx={{ display: "flex", justifyContent: "center", mt: 1.5, mb: 0.25 }}>
+              <Box
+                sx={{
+                  maxWidth: { xs: "90%", md: "55%" },
+                  borderRadius: "12px",
+                  overflow: "hidden",
+                  "& img": {
+                    width: "100%",
+                    height: "auto",
+                    display: "block",
+                  },
+                }}
+              >
+                <img src={banner} alt={title} />
+              </Box>
+            </Grid>
+          )}
+          <Grid item md={12} xs={12} sx={{ paddingBottom: "4px" }}>
+            <Box
+              sx={{
+                textAlign: "center",
+                "& p": { margin: "0 0 0.2em 0" },
+                "& p:last-child": { marginBottom: 0 },
+                "& h2, & h3, & h4": { margin: "0.25em 0 0.15em 0" },
+              }}
+            >
               {isFetching ? (
                 <PolicyShimmer />
               ) : (

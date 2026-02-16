@@ -41,105 +41,9 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
         py: { xs: 0, md: 3 },
       }}
     >
-      <Grid container spacing={{ xs: 2, md: 4 }}>
-        <Grid
-          container
-          item
-          xs={12}
-          md={8}
-          alignItems="center"
-          spacing={2.5}
-          justifyContent={{ xs: "center", md: "flex-start" }}
-        >
-          <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{
-              display: "flex",
-              justifyContent: { xs: "center", md: "flex-start" },
-            }}
-          >
-            <ImageContainer
-              sx={{
-                width: { xs: "100%", md: "288px" },
-                height: { xs: "100%", md: "300px" },
-                borderRadius: "10px",
-              }}
-            >
-              <CustomImageContainer
-                src={deliveryManApp?.download_dm_app_image_full_url}
-                alt="delivery man"
-                width="100%"
-                height="100%"
-                cursor="pointer"
-                mdHeight="300px"
-                maxWidth="288px"
-                objectfit="cover"
-                minwidth="auto"
-                borderRadius="10px"
-                marginBottom="0"
-                smHeight="100%"
-                smMb="0"
-                smMaxWidth="100%"
-                smWidth="100%"
-                aspectRatio="auto"
-                padding="0"
-                loading="lazy"
-                bg="transparent"
-                borderBottomRightRadius="10px"
-              />
-            </ImageContainer>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            md={8}
-            sx={{ textAlign: { xs: "center", md: "left" } }}
-          >
-            <Typography
-              variant="h4"
-              fontSize={{ xs: "18px", md: "30px" }}
-              sx={{ fontWeight: "600" }}
-            >
-              <DollarSignHighlighter
-                text={deliveryManApp?.download_dm_app_title}
-                theme={theme}
-              />
-            </Typography>
-            <Typography
-              fontSize={{ xs: "12px", md: "16px" }}
-              fontWeight={{ xs: "400" }}
-              color={theme.palette.neutral[400]}
-              paddingTop={{ xs: "10px", md: "0px" }}
-              textAlign={{ xs: "center", md: "left" }}
-              dangerouslySetInnerHTML={{
-                __html: deliveryManApp?.download_dm_app_sub_title,
-              }}
-            />
-
-            <Link
-              href={{ pathname: "/deliveryman-registration" }}
-              prefetch={false}
-            >
-              <Button
-                variant="contained"
-                sx={{
-                  borderRadius: "10px",
-                  padding: "7px 16px",
-                  marginTop: "10px",
-                }}
-              >
-                {deliveryManApp?.download_dm_app_content_button_title ||
-                  "Start Selling"}
-                <ArrowForwardIcon sx={{ ml: 1, fontSize: "20px" }} />
-              </Button>
-            </Link>
-          </Grid>
-        </Grid>
-
-        {/* Download Section */}
-        <Grid item xs={12} md={4} alignSelf="center">
+      <Grid container spacing={{ xs: 2, md: 4 }} alignItems="center">
+        {/* QR Code Card - Left */}
+        <Grid item xs={12} md={4} alignSelf="center" sx={{ order: { xs: 3, md: 1 } }}>
           <Stack
             gap={{ xs: ".8rem", md: "1.3rem" }}
             padding={{ xs: "10px", md: "1rem" }}
@@ -213,6 +117,113 @@ const DeliveryManAppDownload: React.FC<DeliveryManAppDownloadProps> = ({
                   deliveryManApp?.download_dm_app_links?.playstore_url_status,
               }}
             />
+          </Stack>
+        </Grid>
+
+        {/* Text and Image Combined - Right */}
+        <Grid item xs={12} md={8} sx={{ order: { xs: 1, md: 2 } }}>
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={{ xs: 2, md: 3 }}
+            alignItems="center"
+            sx={{ width: "100%" }}
+          >
+            {/* Text content - appears second on mobile, first on desktop */}
+            <Box
+              sx={{
+                textAlign: { xs: "center", md: "right" },
+                order: { xs: 2, md: 1 },
+                flex: 1,
+                minWidth: 0,
+              }}
+            >
+              <Typography
+                variant="h4"
+                fontSize={{ xs: "18px", md: "30px" }}
+                sx={{ fontWeight: "600" }}
+              >
+                <DollarSignHighlighter
+                  text={deliveryManApp?.download_dm_app_title}
+                  theme={theme}
+                />
+              </Typography>
+              <Typography
+                fontSize={{ xs: "12px", md: "16px" }}
+                fontWeight={{ xs: "400" }}
+                color={theme.palette.neutral[400]}
+                paddingTop={{ xs: "10px", md: "10px" }}
+                textAlign={{ xs: "center", md: "right" }}
+                dangerouslySetInnerHTML={{
+                  __html: deliveryManApp?.download_dm_app_sub_title,
+                }}
+              />
+
+              <Box sx={{ textAlign: { xs: "center", md: "right" } }}>
+                <Link
+                  href={{ pathname: "/deliveryman-registration" }}
+                  prefetch={false}
+                >
+                  <Button
+                    variant="contained"
+                    sx={{
+                      borderRadius: "10px",
+                      padding: "7px 16px",
+                      marginTop: "10px",
+                    }}
+                  >
+                    {deliveryManApp?.download_dm_app_content_button_title ||
+                      "Start Selling"}
+                    <ArrowForwardIcon sx={{ ml: 1, fontSize: "20px" }} />
+                  </Button>
+                </Link>
+              </Box>
+            </Box>
+
+            {/* Image - appears first on mobile, second on desktop */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: { xs: "center", md: "flex-end" },
+                order: { xs: 1, md: 2 },
+                flexShrink: 0,
+              }}
+            >
+              <ImageContainer
+                sx={{
+                  width: { xs: "230px", md: "288px" },
+                  height: { xs: "230px", md: "288px" },
+                  maxWidth: { xs: "230px", md: "288px" },
+                  minHeight: { xs: "230px", md: "288px" },
+                  aspectRatio: "1",
+                  flexShrink: 0,
+                  borderRadius: "10px",
+                }}
+              >
+                <CustomImageContainer
+                  src={deliveryManApp?.download_dm_app_image_full_url}
+                  alt="delivery man"
+                  width="100%"
+                  height="100%"
+                  cursor="pointer"
+                  mdHeight="300px"
+                  maxWidth="288px"
+                  objectfit="cover"
+                  minwidth="auto"
+                  borderRadius="10px"
+                  marginBottom="0"
+                  smHeight="100%"
+                  smMb="0"
+                  smMaxWidth="100%"
+                  smWidth="100%"
+                  aspectRatio="auto"
+                  padding="0"
+                  loading="lazy"
+                  bg="transparent"
+                  borderBottomRightRadius="10px"
+                />
+              </ImageContainer>
+            </Box>
           </Stack>
         </Grid>
       </Grid>

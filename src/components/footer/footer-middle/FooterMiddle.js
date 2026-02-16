@@ -3,8 +3,6 @@ import { Box, alpha } from "@mui/system";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ractangle from "../../../../public/static/footer/Rectangle.svg";
-import magnifying from "../../../../public/static/footer/magnifying.svg";
-import phone from "../../../../public/static/footer/phone.svg";
 import { getCurrentModuleType } from "helper-functions/getCurrentModuleType";
 import { ModuleTypes } from "helper-functions/moduleTypes";
 import { CustomStackFullWidth } from "styled-components/CustomStyles.style";
@@ -133,8 +131,8 @@ const FooterMiddle = (props) => {
                   }}
                 >
                   <SomeInfo
-                    image={ractangle}
-                    alt="rantangle"
+                    image={{ src: "/static/footer/email-icon.png" }}
+                    alt="Send us email"
                     title="Send us mails"
                     info={configData?.email}
                     t={t}
@@ -153,7 +151,7 @@ const FooterMiddle = (props) => {
                   }}
                 >
                   <SomeInfo
-                    image={phone}
+                    image={{ src: "/static/footer/phone-icon.png" }}
                     alt="Phone"
                     title="Contact us"
                     info={configData?.phone}
@@ -174,8 +172,8 @@ const FooterMiddle = (props) => {
                 >
                   <Box onClick={handleOpenCloseMap}>
                     <SomeInfo
-                      image={magnifying}
-                      alt="magnifying"
+                      image={{ src: "/static/footer/find-us-icon.png" }}
+                      alt="Find us here"
                       title="Find us here"
                       info={configData?.address}
                       t={t}
@@ -206,8 +204,8 @@ const FooterMiddle = (props) => {
             <Grid container spacing={2}>
               <Grid item xs={4}>
                 <SomeInfo
-                  image={ractangle}
-                  alt="rantangle"
+                  image={{ src: "/static/footer/email-icon.png" }}
+                  alt="Send us email"
                   title="Send us mails"
                   info={configData?.email}
                   t={t}
@@ -216,7 +214,7 @@ const FooterMiddle = (props) => {
               </Grid>
               <Grid item xs={4}>
                 <SomeInfo
-                  image={phone}
+                  image={{ src: "/static/footer/phone-icon.png" }}
                   alt="Phone"
                   title="Contact us"
                   info={configData?.phone}
@@ -227,8 +225,8 @@ const FooterMiddle = (props) => {
               <Grid item xs={4}>
                 <Box onClick={handleOpenCloseMap}>
                   <SomeInfo
-                    image={magnifying}
-                    alt="magnifying"
+                    image={{ src: "/static/footer/find-us-icon.png" }}
+                    alt="Find us here"
                     title="Find us here"
                     info={configData?.address}
                     href={false}

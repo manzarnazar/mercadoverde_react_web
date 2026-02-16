@@ -28,7 +28,10 @@ const DeliveryManComponent = ({ configData }) => {
   const router = useRouter();
   const { t } = useTranslation();
   const [image, setImage] = useState("");
-  const [identityImage, setIdentityImage] = useState("");
+  const [curpRfcImage, setCurpRfcImage] = useState(null);
+  const [ineImage, setIneImage] = useState(null);
+  const [ineBackImage, setIneBackImage] = useState(null);
+  const [cofeprisImage, setCofeprisImage] = useState(null);
   const { mutate: registerDeliveryman, isLoading } =
     usePostDeliveryManRegisterInfo();
   const deliveryManFormik = useFormik({
@@ -40,8 +43,10 @@ const DeliveryManComponent = ({ configData }) => {
       referral_code: "",
       zone_id: "",
       vehicle_id: "",
-      identity_type: "",
-      identity_number: "",
+      curp_rfc_image: null,
+      ine_image: null,
+      ine_back_image: null,
+      cofepris_image: null,
       phone: "",
       password: "",
       confirm_password: "",
@@ -60,7 +65,10 @@ const DeliveryManComponent = ({ configData }) => {
             });
             helpers.resetForm();
             setImage("");
-            setIdentityImage("");
+            setCurpRfcImage(null);
+            setIneImage(null);
+            setIneBackImage(null);
+            setCofeprisImage(null);
             router.push("/home");
           },
           onError: onErrorResponse,
@@ -77,7 +85,10 @@ const DeliveryManComponent = ({ configData }) => {
   const handleReset = () => {
     deliveryManFormik.resetForm();
     setImage("");
-    setIdentityImage("");
+    setCurpRfcImage(null);
+    setIneImage(null);
+    setIneBackImage(null);
+    setCofeprisImage(null);
   };
   return (
     <>
@@ -113,11 +124,15 @@ const DeliveryManComponent = ({ configData }) => {
               title={FORM_TITLE.identityInfo}
               component={
                 <IdentityInfo
-                  {...{
-                    deliveryManFormik,
-                    identityImage,
-                    setIdentityImage,
-                  }}
+                  deliveryManFormik={deliveryManFormik}
+                  curpRfcImage={curpRfcImage}
+                  setCurpRfcImage={setCurpRfcImage}
+                  ineImage={ineImage}
+                  setIneImage={setIneImage}
+                  ineBackImage={ineBackImage}
+                  setIneBackImage={setIneBackImage}
+                  cofeprisImage={cofeprisImage}
+                  setCofeprisImage={setCofeprisImage}
                   handleFieldChange={handleFieldChange}
                 />
               }

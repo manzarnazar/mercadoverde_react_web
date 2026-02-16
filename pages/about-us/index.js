@@ -31,7 +31,12 @@ const Index = ({ configData, landingPageData }) => {
         businessName={configData?.business_name}
       />
       <MainLayout configData={configData} landingPageData={landingPageData}>
-        <PolicyPage data={data} title={t("About us")} isFetching={isFetching} />
+        <PolicyPage
+          data={data}
+          title={t("About us")}
+          isFetching={isFetching}
+          banner="/static/about_us_banner.png"
+        />
       </MainLayout>
     </>
   );

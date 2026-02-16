@@ -51,8 +51,8 @@ export const generateInitialValues = (languages, allData) => {
     delivery_time_type: allData?.delivery_time_type || "",
     pickup_zone_id: allData?.pickup_zone_id || "",
     tin: allData?.tin || "",
-    tin_expire_date: allData?.tin_expire_date || "",
     tin_certificate_image: allData?.tin_certificate_image || "",
+    cofepris_document_image: allData?.cofepris_document_image || "",
   };
 
   // Set initial values for each language
@@ -75,7 +75,6 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   const [polygonPaths, setPolygonPaths] = useState([]);
   const [showZoneWarning, setShowZoneWarning] = useState(false);
   const [currentTab, setCurrentTab] = useState(0);
-  const [selectedDates, setSelectedDates] = useState(null);
   const [selectedLanguage, setSelectedLanguage] = React.useState("en");
   const [selectedZone, setSelectedZone] = React.useState(null);
   const { allData, activeStep, inZone } = useSelector((state) => state.storeRegData);
@@ -188,12 +187,6 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
     RestaurantJoinFormik.setFieldValue("tin", value);
   };
 
-  useEffect(() => {
-    if (selectedDates && selectedDates[0]) {
-      const tempSelectedDates = new Date(selectedDates[0]);
-      RestaurantJoinFormik.setFieldValue("tin_expire_date", tempSelectedDates);
-    }
-  }, [selectedDates]);
   const phoneHandler = (values) => {
     RestaurantJoinFormik.setFieldValue("phone", formatPhoneNumber(values));
   };
@@ -236,6 +229,11 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   };
   const imageOnchangeHandlerForTinImage = (value) => {
     RestaurantJoinFormik.setFieldValue("tin_certificate_image", value);
+  };
+  const [cofeprisFile, setCofeprisFile] = useState(null);
+  const cofeprisUploadHandler = (value) => {
+    RestaurantJoinFormik.setFieldValue("cofepris_document_image", value);
+    RestaurantJoinFormik.setFieldTouched("cofepris_document_image", true);
   };
   const imageOnchangeHandlerForCoverPhoto = (value) => {
     if (value.size > 1048576) {
@@ -360,8 +358,8 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   const handleReset = () => {
     setFile(null);
     setPreview(null);
+    setCofeprisFile(null);
     RestaurantJoinFormik.resetForm();
-    setSelectedDates(null);
     dispatch(setInZone(null));
   };
   useEffect(() => {
@@ -492,8 +490,6 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
           <BusinessTin
             RestaurantJoinFormik={RestaurantJoinFormik}
             tinNumberHandler={tinNumberHandler}
-            selectedDates={selectedDates}
-            setSelectedDates={setSelectedDates}
             imageOnchangeHandlerForTinImage={imageOnchangeHandlerForTinImage}
             singleFileUploadHandlerForTinFile={
               singleFileUploadHandlerForTinFile
@@ -502,6 +498,9 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
             setFile={setFile}
             file={file}
             setPreview={setPreview}
+            cofeprisFile={cofeprisFile}
+            setCofeprisFile={setCofeprisFile}
+            cofeprisUploadHandler={cofeprisUploadHandler}
           />
         </CustomStackFullWidth>
         <Grid item md={12} xs={12} mt="1rem" align="end"

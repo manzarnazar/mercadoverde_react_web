@@ -6,7 +6,6 @@ import { CustomBoxFullWidth } from "styled-components/CustomStyles.style";
 import CustomImageContainer from "../../CustomImageContainer";
 import banner from "../assets/banner.webp";
 import rcommerceSearchBg from "../assets/ecommerce_top_bg.png";
-import foodBanner from "../assets/food.png";
 import pharmacy from "../assets/par.png";
 import parcelImage from "../assets/parcelBg.png";
 import { BannerCityIcon } from "components/home/module-wise-components/rental/RentalIcons";
@@ -51,7 +50,9 @@ const TopBanner = () => {
       case ModuleTypes.ECOMMERCE:
         return rcommerceSearchBg?.src;
       case ModuleTypes.FOOD:
-        return foodBanner?.src;
+        return theme.palette.mode === "dark"
+          ? "/landingpage/food-hero-bg-dark.png"
+          : "/landingpage/food-hero-bg.png";
       case ModuleTypes.PARCEL:
         return parcelImage?.src;
 
@@ -112,7 +113,20 @@ const TopBanner = () => {
           />
         </Box>
       ) : (
-        <Box sx={{ position: "absolute", height: "100%", width: "100%", "img": { objectFit: "cover", width: "100%", height: "100%" } }}>
+        <Box
+          sx={{
+            position: "absolute",
+            height: "100%",
+            width: "100%",
+            opacity: 0.55,
+            "img": {
+              width: "100%",
+              height: "100%",
+              objectFit: getCurrentModuleType() === ModuleTypes.FOOD ? "contain" : "cover",
+              objectPosition: "center",
+            },
+          }}
+        >
           <Image width={1917} height={270} src={getBGImage()} alt="banner" priority={true} />
         </Box>
       )}

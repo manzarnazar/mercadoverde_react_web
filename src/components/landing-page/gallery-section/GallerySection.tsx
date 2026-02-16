@@ -1,11 +1,13 @@
 import React from 'react';
+import Image from 'next/image';
 import {
     Box,
     Container,
     Grid,
     Typography,
     Card,
-    useTheme
+    useTheme,
+    useMediaQuery
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import DollarSignHighlighter from 'components/DollarSignHighlighter';
@@ -48,13 +50,8 @@ const ImageWrapper = styled(Box)({
     position: 'relative',
     width: '100%',
     overflow: 'hidden',
-    height: 'auto',
     '& img': {
         transition: 'transform 0.3s ease-in-out',
-        width: '100%',
-        height: 'auto',
-        display: 'block',
-        verticalAlign: 'middle',
     },
 });
 
@@ -75,6 +72,7 @@ const GallerySection: React.FC<GallerySectionProps> = ({
     gallery_section
 }) => {
     const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
     // Use dynamic data if available, otherwise fallback to props/defaults
     const dynamicTitle = gallery_section?.gallery_content_title
@@ -149,11 +147,17 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                         {totalImages === 1 && (
                             <Grid item xs={12}>
                                 <StyledCard>
-                                    <ImageWrapper>
-                                        <img
+                                    <ImageWrapper
+                                        sx={{
+                                            height: isMobile ? 200 : 350,
+                                        }}
+                                    >
+                                        <Image
                                             src={featuredImage?.src}
                                             alt={featuredImage?.alt}
-                                            loading="lazy"
+                                            fill
+                                            style={{ objectFit: 'cover' }}
+                                            sizes="(max-width: 768px) 100vw, 980px"
                                         />
                                     </ImageWrapper>
                                     {featuredImage?.title && (
@@ -171,11 +175,17 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                         {totalImages === 2 && dynamicGalleryItems.map((item) => (
                             <Grid item xs={6} key={item.id}>
                                 <StyledCard>
-                                    <ImageWrapper>
-                                        <img
+                                    <ImageWrapper
+                                        sx={{
+                                            height: isMobile ? 200 : 500,
+                                        }}
+                                    >
+                                        <Image
                                             src={item?.src}
                                             alt={item?.alt}
-                                            loading="lazy"
+                                            fill
+                                            style={{ objectFit: 'cover' }}
+                                            sizes="(max-width: 768px) 50vw, 490px"
                                         />
                                     </ImageWrapper>
                                     {item?.title && (
@@ -194,11 +204,17 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                             <>
                                 <Grid item xs={6} md={6}>
                                     <StyledCard>
-                                        <ImageWrapper>
-                                            <img
+                                        <ImageWrapper
+                                            sx={{
+                                                height: isMobile ? 200 : 550,
+                                            }}
+                                        >
+                                            <Image
                                                 src={featuredImage?.src}
                                                 alt={featuredImage?.alt}
-                                                loading="lazy"
+                                                fill
+                                                style={{ objectFit: 'cover' }}
+                                                sizes="(max-width: 768px) 50vw, 490px"
                                             />
                                         </ImageWrapper>
                                         {featuredImage?.title && (
@@ -214,12 +230,14 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                                     <Grid container spacing={{ xs: 1, md: 3 }} sx={{ height: '100%' }}>
                                         {gridImages.map((item) => (
                                             <Grid item xs={12} key={item.id}>
-                                                <StyledCard>
-                                                    <ImageWrapper>
-                                                        <img
+                                                <StyledCard sx={{ height: isMobile ? 95 : 265 }}>
+                                                    <ImageWrapper sx={{ height: '100%' }}>
+                                                        <Image
                                                             src={item?.src}
                                                             alt={item?.alt}
-                                                            loading="lazy"
+                                                            fill
+                                                            style={{ objectFit: 'cover' }}
+                                                            sizes="(max-width: 768px) 50vw, 490px"
                                                         />
                                                     </ImageWrapper>
                                                     {item?.title && (
@@ -242,11 +260,18 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                             <>
                                 <Grid item xs={4} md={4}>
                                     <StyledCard>
-                                        <ImageWrapper>
-                                            <img
+                                        <ImageWrapper
+                                            sx={{
+                                                height: isMobile ? 200 : 640,
+                                                maxHeight: 640,
+                                            }}
+                                        >
+                                            <Image
                                                 src={featuredImage?.src}
                                                 alt={featuredImage?.alt}
-                                                loading="lazy"
+                                                fill
+                                                style={{ objectFit: 'cover' }}
+                                                sizes="(max-width: 768px) 33vw, 25vw"
                                             />
                                         </ImageWrapper>
                                         {featuredImage?.title && (
@@ -264,12 +289,14 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                                         {/* Top row - 2 images */}
                                         {gridImages.slice(0, 2).map((item) => (
                                             <Grid item xs={6} sm={6} key={item.id}>
-                                                <StyledCard>
-                                                    <ImageWrapper>
-                                                        <img
+                                                <StyledCard sx={{ height: isMobile ? 95 : 310 }}>
+                                                    <ImageWrapper sx={{ height: '100%' }}>
+                                                        <Image
                                                             src={item?.src}
                                                             alt={item?.alt}
-                                                            loading="lazy"
+                                                            fill
+                                                            style={{ objectFit: 'cover' }}
+                                                            sizes="(max-width: 768px) 50vw, 33vw"
                                                         />
                                                     </ImageWrapper>
                                                     {item?.title && (
@@ -286,12 +313,14 @@ const GallerySection: React.FC<GallerySectionProps> = ({
                                         {/* Bottom row - 1 full width image */}
                                         {gridImages.slice(2, 3).map((item) => (
                                             <Grid item xs={12} key={item.id}>
-                                                <StyledCard>
-                                                    <ImageWrapper>
-                                                        <img
+                                                <StyledCard sx={{ height: isMobile ? 95 : 310 }}>
+                                                    <ImageWrapper sx={{ height: '100%' }}>
+                                                        <Image
                                                             src={item?.src}
                                                             alt={item?.alt}
-                                                            loading="lazy"
+                                                            fill
+                                                            style={{ objectFit: 'cover' }}
+                                                            sizes="(max-width: 768px) 66vw, 50vw"
                                                         />
                                                     </ImageWrapper>
                                                     {item?.title && (

@@ -62,11 +62,36 @@ const deliveryManValidationSchema = () => {
 
     vehicle_id: Yup.string().required("Vehicle selection is required"),
 
-    identity_type: Yup.string()
-      .required("Identity type is required")
-      .oneOf(["passport", "driving_license", "nid"], "Invalid identity type"),
+    curp_rfc_image: Yup.mixed()
+      .required("CURP/RFC document is required")
+      .test("fileType", "File must be image or PDF", (value) =>
+        !value ||
+        (value.type && (
+          value.type.startsWith("image/") || value.type === "application/pdf"
+        ))
+      ),
 
-    identity_number: Yup.string().required("Identity number is required"),
+    ine_image: Yup.mixed()
+      .required("INE (front) image is required")
+      .test("fileType", "File must be an image (JPG, PNG, etc.)", (value) =>
+        !value || (value.type && value.type.startsWith("image/"))
+      ),
+
+    ine_back_image: Yup.mixed()
+      .required("INE (back) image is required")
+      .test("fileType", "File must be an image (JPG, PNG, etc.)", (value) =>
+        !value || (value.type && value.type.startsWith("image/"))
+      ),
+
+    cofepris_image: Yup.mixed()
+      .required("COFEPRIS document is required")
+      .test("fileType", "File must be image or PDF", (value) =>
+        !value ||
+        (value.type && (
+          value.type.startsWith("image/") || value.type === "application/pdf"
+        ))
+      ),
+
     image: Yup.mixed()
       .required("Profile image is required")
       .test("fileType", "Only images are allowed", (value) =>
@@ -75,13 +100,6 @@ const deliveryManValidationSchema = () => {
           : false
       ),
 
-    // identity_image: Yup.mixed()
-    //   .required("Identity image is required")
-    //   .test("fileType", "Only images are allowed", (value) =>
-    //     value
-    //       ? ["image/jpeg", "image/png", "image/jpg"].includes(value.type)
-    //       : false
-    //   ),
   });
 };
 

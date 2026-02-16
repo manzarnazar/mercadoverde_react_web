@@ -18,7 +18,6 @@ import { alpha, CircularProgress, IconButton, Typography } from "@mui/material";
 import { Stack } from "@mui/system";
 import { useTheme } from "@emotion/react";
 import CustomImageContainer from "../../CustomImageContainer";
-import ddd from "../assets/meeting-point.svg";
 import DeliveryManMapMarker from "../../parcel/DeliveryManMapMarker";
 import StoreIcon from "@mui/icons-material/Store";
 import AddIcon from "@mui/icons-material/Add";
@@ -221,8 +220,8 @@ const MapComponent = (props) => {
                 lng: directionsResponse.routes[0].legs[0].start_location.lng(),
               }}
               icon={{
-                url:"/meeting-point.svg",
-                scaledSize: new window.google.maps.Size(30, 30),
+                url: "/static/custom-map-marker.png",
+                scaledSize: new window.google.maps.Size(30, 45),
               }}
             >
               {/*<CustomImageContainer src={ddd.src} width="40px" height="40px" />*/}
@@ -234,8 +233,8 @@ const MapComponent = (props) => {
                   lng: directionsResponse.routes[0].legs[0].end_location.lng(),
                 }}
                 icon={{
-                  url:"/delivery_man_marker.png",
-                  scaledSize: new google.maps.Size(30, 40),
+                  url: "/static/custom-map-marker.png",
+                  scaledSize: new google.maps.Size(30, 45),
                 }}
               />
 
@@ -246,8 +245,8 @@ const MapComponent = (props) => {
            <MarkerF
              position={center}
              icon={{
-               url: "/meeting-point.svg",
-               scaledSize: new window.google.maps.Size(30, 30),
+               url: "/static/custom-map-marker.png",
+               scaledSize: new window.google.maps.Size(30, 45),
              }}
              onMouseOver={() => setShowStartInfo(true)}
              onMouseOut={() => setShowStartInfo(false)}
@@ -289,8 +288,8 @@ const MapComponent = (props) => {
                  lng: parseFloat(deliveryManLng),
                }}
                icon={{
-                 url:"/delivery_man_marker.png",
-                 scaledSize: new google.maps.Size(30, 40),
+                 url: "/static/custom-map-marker.png",
+                 scaledSize: new google.maps.Size(30, 45),
                }}
                onMouseOver={() => setShowDeliveryInfo(true)}
                onMouseOut={() => setShowDeliveryInfo(false)}

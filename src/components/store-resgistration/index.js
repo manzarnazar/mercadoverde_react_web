@@ -111,14 +111,15 @@ const StoreRegistration = () => {
   }, [active]);
 
   const handleActiveStep = () => {
-    if (activeStep === 0) {
+    const step = activeStep ?? 0;
+    if (step === 0) {
       return (
         <StoreRegistrationForm
           setActiveStep={setActiveStep}
           setFormValues={setFormValues}
         />
       );
-    } else if (activeStep === 1) {
+    } else if (step === 1) {
       return (
         <BusinessPlan
           setActiveStep={setActiveStep}
@@ -127,11 +128,11 @@ const StoreRegistration = () => {
         />
       );
     } else if (
-      (activeStep === 3 && flag === "success") ||
-      (activeStep === 3 && flag === "fail")
+      (step === 3 && flag === "success") ||
+      (step === 3 && flag === "fail")
     ) {
       return <SuccessStoreRegistration flag={flag} />;
-    } else if (activeStep === 2) {
+    } else if (step === 2) {
       return (
         <PaymentSelect
           isLoading={isLoading}
@@ -149,7 +150,7 @@ const StoreRegistration = () => {
           <Typography fontSize={isSmallSize ? "18px" : "36px"} fontWeight="700" textAlign="center">
             {t("Vendor Application")}
           </Typography>
-          <StoreStepper flag={flag} activeStep={activeStep} />
+          <StoreStepper flag={flag} activeStep={activeStep ?? 0} />
           {handleActiveStep()}
         </CustomStackFullWidth>
       </CustomContainer>

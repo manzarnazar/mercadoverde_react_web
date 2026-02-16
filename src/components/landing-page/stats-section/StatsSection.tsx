@@ -26,7 +26,7 @@ const StatsCard = styled(Box)(({ theme }) => ({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.spacing(2),
+    gap: theme.spacing(1),
     padding: theme.spacing(3),
     backgroundColor: theme.palette.background.paper,
     borderRadius: '10px',
@@ -38,13 +38,13 @@ const StatsCard = styled(Box)(({ theme }) => ({
     },
     [theme.breakpoints.down('sm')]: {
         padding: "14px",
-        gap: theme.spacing(1),
+        gap: theme.spacing(0.5),
     },
 }));
 
 const IconContainer = styled(Box)(({ theme }) => ({
-    width: '60px',
-    height: '60px',
+    width: '96px',
+    height: '96px',
     borderRadius: '50%',
     display: 'flex',
     alignItems: 'center',
@@ -55,32 +55,28 @@ const IconContainer = styled(Box)(({ theme }) => ({
     fontWeight: 'bold',
     flexShrink: 0,
     [theme.breakpoints.down('sm')]: {
-        width: '30px',
-        height: '30px',
+        width: '56px',
+        height: '56px',
         fontSize: '16px',
         fontWeight: 'bold',
     },
 }));
 
-const ContentContainer = styled(Stack)({
-    flex: 1,
-    width: '100%',
-    overflow: 'hidden',
-});
-
-const StatsNumber = styled(Typography)(({ theme }) => ({
-    fontSize: '1.5rem',
-    fontWeight: '500',
-    color: theme.palette.text.primary,
-    lineHeight: 1.4,
-    width: '100%',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
+const CardImage = styled('img')(({ theme }) => ({
+    width: '64px',
+    height: '64px',
+    objectFit: 'cover',
     [theme.breakpoints.down('sm')]: {
-        fontSize: '16px',
+        width: '40px',
+        height: '40px',
     },
 }));
+
+const ContentContainer = styled(Stack)({
+    flex: 1,
+    minWidth: 0,
+    width: '100%',
+});
 
 const StatsTitle = styled(Typography)(({ theme }) => ({
     fontSize: '0.8rem',
@@ -88,9 +84,9 @@ const StatsTitle = styled(Typography)(({ theme }) => ({
     textTransform: 'uppercase',
     letterSpacing: '0.5px',
     width: '100%',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
+    lineHeight: 1.4,
+    whiteSpace: 'normal',
+    wordBreak: 'break-word',
     [theme.breakpoints.down('sm')]: {
         fontSize: '11px',
     },
@@ -118,24 +114,15 @@ const StatsSection: React.FC<StatsSectionProps> = ({ trustSectionData }) => {
                         <StatsCard>
                             <IconContainer>
                                 {card.image_full_url ? (
-                                    <img
+                                    <CardImage
                                         src={card.image_full_url}
                                         alt={card.sub_title || card.title}
-                                        style={{
-                                            width: '35px',
-                                            height: '35px',
-                                            objectFit: 'cover',
-                                            //borderRadius: '50%'
-                                        }}
                                     />
                                 ) : (
                                     '📊'
                                 )}
                             </IconContainer>
                             <ContentContainer>
-                                <StatsNumber>
-                                    {card.title}
-                                </StatsNumber>
                                 {card.sub_title && (
                                     <StatsTitle variant="body2">
                                         {card.sub_title}

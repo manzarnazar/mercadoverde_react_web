@@ -1,14 +1,16 @@
 export const objectToFormData = (values) => {
   const formData = new FormData();
+  const fileKeys = ["curp_rfc_image", "ine_image", "ine_back_image", "cofepris_image"];
+
   Object.entries(values).forEach(([key, value]) => {
-    if (key !== "confirm_password") {
-      formData.append(key, value);
+    if (key === "confirm_password") return;
+
+    if (fileKeys.includes(key)) {
+      if (value instanceof File) formData.append(key, value);
+      return;
     }
-    if (key === "identity_image") {
-      value?.forEach((prescriptionImages) => {
-        formData.append("identity_image[]", prescriptionImages);
-      });
-    }
+
+    formData.append(key, value);
   });
 
   return formData;

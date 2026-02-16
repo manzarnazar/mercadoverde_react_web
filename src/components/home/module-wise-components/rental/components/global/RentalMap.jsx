@@ -213,16 +213,16 @@ const RentalMap = ({
                 lng: parseFloat(locations.pickup.lng),
               }}
               icon={{
-                url:theme.palette.mode === "dark" ? "/PickupDark.png" : "/New_Pickup.png",
+                url: "/static/custom-map-marker.png",
                 scaledSize: new window.google.maps.Size(42, 66),
               }}
               draggable={true}
-              onDragStart={() => handleMarkerDragStart(theme.palette.mode === "dark" ? "/PickupDark.png" : "/New_Pickup.png")}
+              onDragStart={() => handleMarkerDragStart("/static/custom-map-marker.png")}
               onDragEnd={(e) =>
                 handleMarkerDragEndWithAnimation(
                   "pickup",
                   e.latLng,
-                  theme.palette.mode === "dark" ? "/PickupDark.png" : "/New_Pickup.png"
+                  "/static/custom-map-marker.png"
                 )
               }
             />
@@ -265,7 +265,7 @@ const RentalMap = ({
                 lng: parseFloat(locations.destination.lng),
               }}
               icon={{
-                url:theme.palette.mode === "dark" ? "/d2.png" : "/img_2.png",
+                url: "/static/custom-map-marker.png",
                 scaledSize: new window.google.maps.Size(42, 66),
               }}
               draggable={true}
@@ -273,10 +273,10 @@ const RentalMap = ({
                 handleMarkerDragEndWithAnimation(
                   "destination",
                   e.latLng,
-                  theme.palette.mode === "dark" ? "/d2.png" : "/img_2.png"
+                  "/static/custom-map-marker.png"
                 )
               }
-              onDragStart={() => handleMarkerDragStart(theme.palette.mode === "dark" ? "/d2.png" : "/img_2.png")}
+              onDragStart={() => handleMarkerDragStart("/static/custom-map-marker.png")}
             />
             {directionsResponse && <InfoWindow
               position={{

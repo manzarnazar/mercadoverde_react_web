@@ -28,10 +28,12 @@ const FooterTop = (props) => {
             justifyContent="center"
             sx={{ height: "100%" }}
           >
-            <Grid item xs={8} sm={6} md={3} position="relative">
+            <Grid item xs={12} sm={6} md={3} position="relative">
               <Box
                 sx={{
                   mt: "-65px",
+                  display: { xs: "flex", md: "block" },
+                  justifyContent: { xs: "center", md: "unset" },
                   textAlign: { xs: "center", md: "left" },
                   ml: { md: "-30px" },
                   position: { sm: "absolute", bottom: "5px" },

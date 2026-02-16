@@ -1,10 +1,8 @@
 import {
-  Button,
   Grid,
   InputAdornment,
   Stack,
   TextField,
-  Tooltip,
   Typography,
 } from "@mui/material";
 import Image from "next/image";
@@ -12,18 +10,10 @@ import { t } from "i18next";
 import {
   CustomBoxFullWidth,
 } from "styled-components/CustomStyles.style";
-import React, { useEffect, useState } from "react";
-import { alpha, Box, display } from "@mui/system";
+import React, { useState } from "react";
+import { alpha, Box } from "@mui/system";
 import { useTheme } from "@emotion/react";
 import InputLabel from "@mui/material/InputLabel";
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import dayjs from "dayjs";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { PickersDay } from "@mui/x-date-pickers/PickersDay";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
-import CustomModal from "components/modal";
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import EditIcon from '@mui/icons-material/Edit';
@@ -44,8 +34,6 @@ const supportedFormatMultiImages = [
 ];
 const BusinessTin = ({
   RestaurantJoinFormik,
-  selectedDates,
-  setSelectedDates,
   imageOnchangeHandlerForTinImage,
   singleFileUploadHandlerForTinFile,
   tinNumberHandler,
@@ -53,9 +41,11 @@ const BusinessTin = ({
   setFile,
   preview,
   setPreview,
+  cofeprisFile,
+  setCofeprisFile,
+  cofeprisUploadHandler,
 }) => {
   const theme = useTheme();
-  const [open, setOpen] = useState(false);
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
 
@@ -93,33 +83,25 @@ const BusinessTin = ({
     }
   };
 
-  const handleDateChange = (date) => {
-    const dateString = date.format("YYYY-MM-DD");
-    setSelectedDates([dateString]); // ✅ Set as a single-element array
-  };
-
-  const handleOpen = () => {
-    setOpen(!open);
-  };
-
-  const renderDay = (date, selectedDate, pickersDayProps) => {
-    const isSelected = selectedDate === date.format("YYYY-MM-DD");
-
-    return (
-      <PickersDay
-        {...pickersDayProps}
-        selected={isSelected}
-        sx={{
-          backgroundColor: isSelected ? "#1976d2" : "transparent",
-          color: isSelected ? "white" : "inherit",
-          "&:hover": {
-            backgroundColor: isSelected
-              ? "#1565c0"
-              : "rgba(25, 118, 210, 0.08)",
-          },
-        }}
-      />
-    );
+  const handleCofeprisChange = (e) => {
+    const selected = e.target.files[0];
+    if (selected) {
+      const fileName = selected.name;
+      const fileExtension = fileName.split('.').pop().toLowerCase();
+      const forbiddenExtensions = ['js', 'php'];
+      if (forbiddenExtensions.includes(fileExtension)) {
+        toast.error(t("File type not supported"));
+        e.target.value = '';
+        return;
+      }
+      if (selected.size > 2 * 1024 * 1024) {
+        toast.error(t("File size must be less than 2 MB"));
+        e.target.value = '';
+        return;
+      }
+      setCofeprisFile(selected);
+      cofeprisUploadHandler(selected);
+    }
   };
 
   // Helper function to truncate filename with ellipsis before extension
@@ -153,7 +135,7 @@ const BusinessTin = ({
             0.2
           )}`,
         }}>
-          {t("Business TIN")}
+          {t("CURP/RFC (SITUACION FISCAL)")}
         </Typography>
 
         <Stack px={2} py={3}>
@@ -163,8 +145,8 @@ const BusinessTin = ({
                 <Grid item xs={12}>
                   <TextField
                     fontSize="12px"
-                    label={t("Taxpayer Identification Number (TIN)")}
-                    placeholder={t("Type your tin number")}
+                    label={t("CURP/RFC (SITUACION FISCAL)")}
+                    placeholder={t("Enter CURP or RFC")}
                     type="text"
                     //inputMode="numeric"
                     fullWidth
@@ -204,100 +186,6 @@ const BusinessTin = ({
                     }}
                   />
                 </Grid>
-                <Grid item xs={12}>
-                  <TextField
-                    size="medium"
-                    label="Expire Date"
-                    fullWidth
-                    value={selectedDates ? selectedDates[0] : ""}
-                    onClick={handleOpen}
-                    readOnly
-                    error={
-                      RestaurantJoinFormik.touched.tin_expire_date &&
-                      Boolean(RestaurantJoinFormik.errors.tin_expire_date)
-                    }
-                    helperText={
-                      RestaurantJoinFormik.touched.tin_expire_date &&
-                      RestaurantJoinFormik.errors.tin_expire_date
-                    }
-                    InputLabelProps={{
-                      shrink: true, // ✅ this fixes the label overlapping
-                    }}
-                    sx={{
-                      cursor: "pointer",
-                      "& .MuiInputBase-root": {
-                        height: "45px",
-                      },
-                      "& .MuiInputBase-input": {
-                        fontSize: "12px",
-                        padding: "0 14px", // Adjust padding to center the text vertically
-                      },
-                      "& .MuiInputLabel-root": {
-                        //  fontSize: '12px',
-                      },
-                    }}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <CalendarMonthIcon
-                            sx={{
-                              color: alpha(theme.palette.neutral[400], 0.7),
-                              fontSize: "18px",
-                            }}
-                          />
-                        </InputAdornment>
-                      ),
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <CalendarMonthIcon
-                            sx={{
-                              color: theme.palette.primary.main,
-                              fontSize: "18px",
-                            }}
-                          />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                  {open && (
-                    <CustomModal
-                      openModal={open}
-                      handleClose={() => setOpen(false)}
-                    >
-                      <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            position: "relative",
-                          }}
-                        >
-                          <DateCalendar
-                            value={selectedDates ? dayjs(selectedDates) : null}
-                            onChange={handleDateChange}
-                            minDate={dayjs()}
-                          />
-                          <Button
-                            variant="contained"
-                            color="primary"
-                            onClick={() => setOpen(false)}
-                            disabled={!selectedDates}
-                            sx={{
-                              width: "fit-content",
-                              alignSelf: "flex-end",
-                              marginRight: "10px",
-                              marginBottom: "10px",
-                              zIndex: 177,
-                            }}
-                          >
-                            {t("OK")}
-                          </Button>
-                        </Box>
-                      </LocalizationProvider>
-                    </CustomModal>
-                  )}
-                </Grid>
               </Grid>
             </Grid>
             <Grid item xs={12} lg={6}>
@@ -311,7 +199,7 @@ const BusinessTin = ({
                       color: (theme) => theme.palette.text.primary,
                     }}
                   >
-                    {t("TIN Certificate")}
+                    {t("CURP/RFC Certificate (Situación Fiscal)")}
                   </InputLabel>
                   <Typography
                     fontSize="12px"
@@ -579,6 +467,54 @@ const BusinessTin = ({
                     onChange={handleFileChange}
                   />
                 </Box>
+              </Stack>
+            </Grid>
+            <Grid item xs={12}>
+              <Stack spacing={1}>
+                <InputLabel
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: { xs: "12px", sm: "14px" },
+                    color: theme.palette.text.primary,
+                  }}
+                >
+                  {t("COFEPRIS Document (Health Regulatory Permission)")}
+                </InputLabel>
+                <Typography fontSize="12px" sx={{ color: alpha(theme.palette.neutral[600], 0.9) }}>
+                  {t("Pdf, doc, jpg. File size : max 2 MB")}
+                </Typography>
+                <Box
+                  component="label"
+                  htmlFor="cofepris-file-input"
+                  sx={{
+                    width: "100%",
+                    maxWidth: "300px",
+                    border: `1px dashed ${alpha(theme.palette.neutral[400], 0.5)}`,
+                    padding: "1.5rem",
+                    borderRadius: "8px",
+                    backgroundColor: theme.palette.background.paper,
+                    cursor: "pointer",
+                    display: "block",
+                    "&:hover": {
+                      borderColor: theme.palette.primary.main,
+                      backgroundColor: alpha(theme.palette.primary.main, 0.02),
+                    },
+                  }}
+                >
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <CloudUploadIcon sx={{ fontSize: "2rem", color: alpha(theme.palette.neutral[600], 0.6) }} />
+                    <Typography fontSize="12px" color="text.secondary">
+                      {cofeprisFile ? cofeprisFile.name : t("Select a file")} {t("here")}
+                    </Typography>
+                  </Stack>
+                </Box>
+                <input
+                  id="cofepris-file-input"
+                  type="file"
+                  hidden
+                  accept=".pdf, .doc, .docx, .jpeg, .jpg, .png"
+                  onChange={handleCofeprisChange}
+                />
               </Stack>
             </Grid>
           </Grid>

@@ -8,16 +8,22 @@ import React, {
 import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
 import {
   alpha,
+  Box,
   CircularProgress,
   IconButton,
   Stack,
+  Typography,
   useMediaQuery,
 } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import pickMarker from "./assets/pick_marker.png";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+const CUSTOM_MARKER_URL = "/static/custom-map-marker.png";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { darkStyles, grayMapStyle } from "../mapColor.js";
+
+const MAP_KEY = typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GOOGLE_MAP_KEY : "";
+const hasMapKey = Boolean(MAP_KEY && MAP_KEY.trim());
 
 const GoogleMapComponent = ({
   setDisablePickButton,
@@ -69,9 +75,9 @@ const GoogleMapComponent = ({
     []
   );
 
-  const { isLoaded } = useJsApiLoader({
+  const { isLoaded, loadError } = useJsApiLoader({
     id: "google-map-script",
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAP_KEY,
+    googleMapsApiKey: MAP_KEY || " ",
   });
 
   const [isMounted, setIsMounted] = useState(false);
@@ -80,6 +86,8 @@ const GoogleMapComponent = ({
   const [zoom, setZoom] = useState(polygonPaths ? 9 : 17);
   const [centerPosition, setCenterPosition] = useState(center);
   const [polygonInstance, setPolygonInstance] = useState(null);
+  const [mapRuntimeError, setMapRuntimeError] = useState(false);
+  const mapWrapperRef = useRef(null);
 
   const onLoad = useCallback(function callback(map) {
     setMap(map);
@@ -174,8 +182,96 @@ const GoogleMapComponent = ({
     }
   }, [map, location]);
 
+  // Detect when Google injects its "Oops! Something went wrong" error (e.g. invalid API key at map init)
+  useEffect(() => {
+    if (!isLoaded || loadError || !hasMapKey) return;
+    let observer = null;
+    const checkForGoogleError = () => {
+      const el = mapWrapperRef.current;
+      if (!el) return false;
+      const text = el.textContent || "";
+      if (
+        text.includes("didn't load Google Maps correctly") ||
+        text.includes("Something went wrong")
+      ) {
+        setMapRuntimeError(true);
+        return true;
+      }
+      return false;
+    };
+    const timeoutId = setTimeout(() => {
+      if (checkForGoogleError()) return;
+      observer = new MutationObserver(() => {
+        if (checkForGoogleError() && observer) observer.disconnect();
+      });
+      const el = mapWrapperRef.current;
+      if (el) {
+        observer.observe(el, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+        setTimeout(() => observer?.disconnect(), 5000);
+      }
+    }, 800);
+    return () => {
+      clearTimeout(timeoutId);
+      observer?.disconnect();
+    };
+  }, [isLoaded, loadError, hasMapKey]);
+
+  const showMapError = !hasMapKey || loadError || mapRuntimeError;
+
+  const mapErrorFallback = (
+    <Box
+      sx={{
+        ...containerStyle,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: (t) => alpha(t.palette.neutral[500], 0.08),
+        border: "1px dashed",
+        borderColor: (t) => t.palette.neutral[400],
+        borderRadius: "10px",
+        p: 2,
+      }}
+    >
+      <ErrorOutlineIcon sx={{ fontSize: 40, color: "text.secondary", mb: 1 }} />
+      <Typography variant="body2" color="text.secondary" textAlign="center">
+        {!hasMapKey
+          ? "Map is not configured. Please set NEXT_PUBLIC_GOOGLE_MAP_KEY."
+          : mapRuntimeError
+            ? "Google Maps could not be loaded. Please check that your API key is valid, Maps JavaScript API is enabled, and billing is set up in Google Cloud."
+            : "Map could not be loaded. Please check your connection or try again later."}
+      </Typography>
+      {loadError && (
+        <Typography variant="caption" color="text.disabled" sx={{ mt: 1 }}>
+          {loadError.message}
+        </Typography>
+      )}
+    </Box>
+  );
+
+  if (showMapError) {
+    return (
+      <Stack
+        padding="0px"
+        sx={{
+          boxShadow: "inset 0px 4px 4px rgba(0, 0, 0, 0.1)",
+          borderRadius: "10px",
+          p: "4px",
+          position: "relative",
+        }}
+      >
+        {mapErrorFallback}
+      </Stack>
+    );
+  }
+
   return isLoaded ? (
     <Stack
+      ref={mapWrapperRef}
       padding="0px"
       sx={{
         boxShadow: "inset 0px 4px 4px rgba(0, 0, 0, 0.1)",
@@ -295,7 +391,7 @@ const GoogleMapComponent = ({
       >
         {!locationLoading ? (
           <img
-            src={pickMarker.src}
+            src={CUSTOM_MARKER_URL}
             style={{
               zIndex: 3,
               position: "absolute",

@@ -33,7 +33,14 @@ const SomeInfo = (props) => {
             },
           }}
         >
-          <CustomImageContainer src={image.src} alt={alt} height={50} width={50} />
+          <CustomImageContainer
+            src={image.src}
+            alt={alt}
+            height={50}
+            width={50}
+            objectfit="contain"
+            sx={{ flexShrink: 0, minWidth: 50, minHeight: 50 }}
+          />
           <CustomStackFullWidth
             alignItems="center"
             justifyContent="center"
@@ -77,7 +84,14 @@ const SomeInfo = (props) => {
           },
         }}
       >
-        <CustomImageContainer src={image.src} alt={alt} height={50} width={50} />
+        <CustomImageContainer
+          src={image.src}
+          alt={alt}
+          height={50}
+          width={50}
+          objectfit="contain"
+          sx={{ flexShrink: 0, minWidth: 50, minHeight: 50 }}
+        />
         <CustomStackFullWidth
           alignItems="center"
           justifyContent="center"

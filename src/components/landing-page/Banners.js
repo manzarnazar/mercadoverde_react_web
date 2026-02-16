@@ -101,18 +101,20 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
             return (
               <Box
                 key={index}
-                sx={{
-                  border: (theme) =>
-                    `0.828571px solid ${alpha(
-                      theme.palette.primary.main,
-                      0.15
-                    )}`,
+                sx={(theme) => ({
+                  border: `0.828571px solid ${alpha(
+                    theme.palette.primary.main,
+                    0.15
+                  )}`,
                   position: "relative",
 
                   width: "100%",
                   borderRadius: "20px",
                   overflow: "hidden",
                   aspectRatio: "3/1",
+                  [theme.breakpoints.down("sm")]: {
+                    aspectRatio: "4/3", // taller on mobile
+                  },
                   "img": {
                     height: "100%",
                     maxWidth: "100%",
@@ -121,7 +123,7 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
 
                     // border: "1px solid"
                   }
-                }}
+                })}
               >
                 <NextImage
                   src={item}
@@ -182,21 +184,23 @@ const Banners = ({ promotionalBanner, isSmall, feature }) => {
         }}
       >
         <Box
-          sx={{
-            border: (theme) =>
-              `1px solid ${alpha(theme.palette.primary.main, 0.15)}`,
+          sx={(theme) => ({
+            border: `1px solid ${alpha(theme.palette.primary.main, 0.15)}`,
             position: "relative",
 
             borderRadius: "5px",
             width: "100%",
             aspectRatio: "3/1",
+            [theme.breakpoints.down("sm")]: {
+              aspectRatio: "4/3", // taller on mobile
+            },
             "img": {
               width: "100%",
               height: "100%",
               objectFit: "cover",
               // border: "1px solid"
             }
-          }}
+          })}
         >
           <NextImage
             src={promotionalBanner[0]?.img}
