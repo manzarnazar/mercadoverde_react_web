@@ -163,7 +163,7 @@ const TopOffersNearMe = ({ title}) => {
                       width="26px"
                       height="26px"
                     />
-                    <H2 text={title ? title : t("Special Offer")} />
+                    <H2 text={t(title || "Special Offer")} />
                   </Stack>
                 )}
                 {isFetching  ? (

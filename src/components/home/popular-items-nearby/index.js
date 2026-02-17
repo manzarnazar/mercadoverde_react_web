@@ -172,7 +172,7 @@ const PopularItemsNearby = ({ title, subTitle }) => {
             {isLoading ? (
               <Skeleton varient="text" width="110px" />
             ) : (
-              <H2 text={title} component="h2" />
+              <H2 text={t(title)} component="h2" />
             )}
             {isLoading ? (
               <Skeleton varient="text" width="310px" />

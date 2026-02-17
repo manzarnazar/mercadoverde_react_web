@@ -1344,6 +1344,8 @@ export const english = {
   "Vehicles available": "Vehicles available",
   "Vendor Application": "Vendor Application",
   "Vendor Info": "Vendor Info",
+  "Business Plan": "Business Plan",
+  "Complete Registration": "Complete Registration",
   "Venture Starts Here": "Venture Starts Here",
   "Verify": "Verify",
   "View Details": "View Details",

@@ -18,14 +18,29 @@ import DollarSignHighlighter from "components/DollarSignHighlighter";
 const DynamicModuleSelection = dynamic(() =>
   import("./module-selection/ModuleSelectionRaw")
 );
+
+const sliderImages = ["/static/slider.png", "/static/about_us_banner.png"];
+
 const HeroSection = ({ landingPageDataheroSection }) => {
   const theme = useTheme();
   const isXSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const [currentLocation, setCurrentLocation] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       setCurrentLocation(window.localStorage.getItem("location"));
     }
+  }, []);
+
+  useEffect(() => {
+    if (sliderImages.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
+    }, 6000);
+
+    return () => clearInterval(interval);
   }, []);
 
 
@@ -53,6 +68,8 @@ const HeroSection = ({ landingPageDataheroSection }) => {
           borderRadius: "20px",
           position: "relative",
           background: `linear-gradient(1.02deg, rgba(3, 157, 85, 0.1) -12.87%, rgba(3, 157, 85, 0.02) 99.13%)`,
+          minHeight: { xs: "300px", sm: "380px", md: "520px" },
+          overflow: "hidden",
           padding: { xs: "13px", md: "30px" },
           display: "flex",
           alignItems: {
@@ -61,7 +78,38 @@ const HeroSection = ({ landingPageDataheroSection }) => {
           },
         }}
       >
-        <Box sx={{ position: "relative", zIndex: 1, width: "100%" }}>
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 0,
+            pointerEvents: "none",
+          }}
+        >
+          {sliderImages.map((src, index) => (
+            <Box
+              key={src}
+              sx={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: `url(${src})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                opacity: index === currentSlide ? 1 : 0,
+                transition: "opacity 1s ease-in-out",
+              }}
+            />
+          ))}
+          <Box
+            sx={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(1.02deg, rgba(3, 157, 85, 0.75) -12.87%, rgba(3, 157, 85, 0.4) 99.13%)",
+            }}
+          />
+        </Box>
+        <Box sx={{ position: "relative", zIndex: 2, width: "100%" }}>
           <CustomStackFullWidth spacing={2} sx={{ mb: 3, maxWidth: "780px", margin: "0 auto" }}>
 
             <Typography
@@ -69,7 +117,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
               sx={{
                 fontSize: { xs: "18px", sm: "30px", md: "40px" },
                 fontWeight: "bold",
-                color: theme.palette.neutral[1000],
+                color: theme.palette.common.white,
                 textAlign: "center",
                 lineHeight: 1.2,
               }}
@@ -82,7 +130,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
               sx={{
                 fontSize: { xs: "12px", sm: "16px" },
                 fontWeight: "400",
-                color: theme.palette.text.secondary,
+                color: theme.palette.common.white,
                 textAlign: "center",
                 lineHeight: 1.2,
               }}
@@ -96,7 +144,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
               sx={{
                 fontSize: { xs: "14px", sm: "16px", md: "20px" },
                 fontWeight: "500",
-                color: theme.palette.neutral[500],
+                color: theme.palette.common.white,
                 textAlign: "center",
                 lineHeight: 1.2,
                 marginBottom: { xs: "10px", md: "1rem" },

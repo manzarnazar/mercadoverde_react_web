@@ -1,6 +1,7 @@
 import { Grid, Skeleton, useMediaQuery, useTheme } from "@mui/material";
 import { Stack } from "@mui/system";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick-theme.css";
@@ -25,6 +26,7 @@ import { createEnhancedArrows } from "../../common/EnhancedSliderArrows";
 
 const BestReviewedItems = (props) => {
   const { title, info, bannerIsLoading } = props;
+  const { t } = useTranslation();
   const url = info?.best_reviewed_section_banner_full_url;
   const [menu, setMenu] = useState([]);
   const [selectedMenuIndex, setSelectedMenuIndex] = useState(0);
@@ -261,7 +263,7 @@ const BestReviewedItems = (props) => {
                 mt="30px"
                 spacing={1}
               >
-                <H2 text={title} textAlign="left" component="h2" />
+                <H2 text={t(title)} textAlign="left" component="h2" />
                 <CustomBoxFullWidth>
                   <Grid
                     container
@@ -367,7 +369,7 @@ const BestReviewedItems = (props) => {
                     alignItems="center"
                     justifyContent="space-between"
                   >
-                    <H2 text={title} component="h2" />
+                    <H2 text={t(title)} component="h2" />
                     <Stack
                       maxWidth="960px"
                       width={isSmall ? "initial" : "100%"}

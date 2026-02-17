@@ -1,4 +1,5 @@
 import { Skeleton } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import {
 	WhiteNext,
 	WhitePrev,
@@ -17,6 +18,7 @@ import { HomeComponentsWrapper } from "../../../HomePageComponents";
 
 const FeaturedStores = (props) => {
 	const { title, configData, slide } = props;
+	const { t } = useTranslation();
 	const type = "all";
 	const offset = 1;
 	const page_limit = 20;
@@ -131,7 +133,7 @@ const FeaturedStores = (props) => {
 								{isLoading ? (
 									<Skeleton variant="text" width="110px" />
 								) : (
-									<H2 text={title} component="h2" />
+									<H2 text={t(title)} component="h2" />
 								)}
 								<SliderCustom
 									nopadding="true"

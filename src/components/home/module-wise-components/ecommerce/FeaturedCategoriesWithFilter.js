@@ -158,7 +158,7 @@ const FeaturedCategoriesWithFilter = (props) => {
     <>
       {featureCategoryData?.length > 0 && (
         <HomeComponentsWrapper sx={{ marginTop: "30px", marginBottom: "20px" }}>
-          <H2 text={title} textAlign="flex-start" component="h2" />
+          <H2 text={t(title)} textAlign="flex-start" component="h2" />
           <CustomFullDivider sx={{ marginY: "10px" }} />
           <Grid container spacing={3}>
             <Grid item xs={12} sm={0} md={3}>

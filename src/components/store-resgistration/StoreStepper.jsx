@@ -11,6 +11,7 @@ import {
 import { styled } from "@mui/material/styles";
 import { CustomStackFullWidth } from "styled-components/CustomStyles.style";
 import Box from "@mui/material/Box";
+import { useTranslation } from "react-i18next";
 
 const CustomConnector = styled(StepConnector)(({ theme }) => ({
   "&.MuiStepConnector-root": {
@@ -54,6 +55,7 @@ const steps = ["General Information", "Business Plan", "Complete Registration"];
 const CustomStepper = ({ activeStep, flag }) => {
   const theme = useTheme();
   const isSmallSize = useMediaQuery(theme.breakpoints.down("md"));
+  const { t } = useTranslation();
   let lanDirection = undefined;
   if (typeof window !== "undefined") {
     lanDirection = JSON.parse(localStorage.getItem("settings"));
@@ -120,8 +122,7 @@ const CustomStepper = ({ activeStep, flag }) => {
                 }}
               ></Box>
             )}
-
-            <StepLabel>{label}</StepLabel>
+            <StepLabel>{t(label)}</StepLabel>
           </CustomStep>
         );
       })}

@@ -48,7 +48,9 @@ const TopBanner = () => {
       case ModuleTypes.PHARMACY:
         return pharmacy?.src;
       case ModuleTypes.ECOMMERCE:
-        return rcommerceSearchBg?.src;
+        return theme.palette.mode === "dark"
+          ? "/landingpage/food-hero-bg-dark.png"
+          : "/landingpage/food-hero-bg.png";
       case ModuleTypes.FOOD:
         return theme.palette.mode === "dark"
           ? "/landingpage/food-hero-bg-dark.png"

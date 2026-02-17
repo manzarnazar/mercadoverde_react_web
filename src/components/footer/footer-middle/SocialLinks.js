@@ -7,7 +7,7 @@ import { Facebook, Instragram, LinkedIn, Pinterest, Twitter } from "./Icon";
 
 const SocialLinks = (props) => {
   const { configData, landingPageData } = props;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const clickHandler = (link) => {
     window.open(link);
   };
@@ -28,7 +28,18 @@ const SocialLinks = (props) => {
         return <Twitter />;
     }
   };
-  // console.log({ landingPageData });
+
+  const footerDescription =
+    landingPageData?.footer_section?.fixed_footer_description;
+
+  const isEnglish = i18n.language && i18n.language.startsWith("en");
+
+  const footerText = isEnglish
+    ? t(
+        "Connect with our social media and other sites to stay updated."
+      )
+    : footerDescription ||
+      t("Connect with our social media and other sites to stay updated.");
 
   return (
     <CustomStackFullWidth>
@@ -40,7 +51,7 @@ const SocialLinks = (props) => {
           color: (theme) => alpha(theme.palette.neutral[500], 0.8),
         }}
       >
-        {landingPageData?.footer_section?.fixed_footer_description}
+        {footerText}
       </Typography>
       <CustomStackFullWidth
         direction="row"

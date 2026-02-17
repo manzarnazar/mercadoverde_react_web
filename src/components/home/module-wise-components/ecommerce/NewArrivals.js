@@ -3,6 +3,7 @@ import styled from "@emotion/styled";
 import { Grid, Skeleton, useMediaQuery, useTheme } from "@mui/material";
 import { Box } from "@mui/system";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import useNewArrivals from "../../../../api-manage/hooks/react-query/product-details/useNewArrivals";
 import {
   CustomBoxFullWidth,
@@ -25,6 +26,7 @@ const NewArrivals = ({ bannerData }) => {
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const isMedium = useMediaQuery(theme.breakpoints.only("sm"));
+  const { t } = useTranslation();
 
   useEffect(() => {
     refetch();
@@ -77,7 +79,7 @@ const NewArrivals = ({ bannerData }) => {
                 ) : (
                   <>
                     {data?.products ? (
-                      <H2 text="New Arrivals" component="h2" />
+                      <H2 text={t("New Arrivals")} component="h2" />
                     ) : null}
                   </>
                 )}
@@ -124,7 +126,7 @@ const NewArrivals = ({ bannerData }) => {
           ) : (
             <>
               {data?.products ? (
-                <H2 text="New Arrivals" component="h2" />
+                <H2 text={t("New Arrivals")} component="h2" />
               ) : null}
             </>
           )}
