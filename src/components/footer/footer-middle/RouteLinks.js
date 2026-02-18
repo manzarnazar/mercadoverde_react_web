@@ -47,6 +47,7 @@ const RouteLinks = (props) => {
     }
   };
   const handleClickToRoute = (href) => {
+    onNavigate?.();
     router.push(href, undefined, { shallow: true });
   };
   const theme = useTheme();

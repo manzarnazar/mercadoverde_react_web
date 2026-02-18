@@ -22,6 +22,8 @@ import FaqTabSection from "./FaqTabSection";
 
 const MapModal = dynamic(() => import("../Map/MapModal"));
 
+const heroSliderImages = ["/static/slider.png", "/static/about_us_banner.png"];
+
 const LandingPage = ({ configData, landingPageData }) => {
   const Testimonials = dynamic(() => import("./Testimonials"), {
     ssr: false,
@@ -30,6 +32,15 @@ const LandingPage = ({ configData, landingPageData }) => {
   // console.log({data})
   const [location, setLocation] = useState(undefined);
   const [open, setOpen] = useState(false);
+  const [heroSectionSlide, setHeroSectionSlide] = useState(0);
+
+  useEffect(() => {
+    if (heroSliderImages.length <= 1) return;
+    const interval = setInterval(() => {
+      setHeroSectionSlide((prev) => (prev + 1) % heroSliderImages.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -43,6 +54,7 @@ const LandingPage = ({ configData, landingPageData }) => {
   useEffect(() => {
     setLocation(JSON.stringify(localStorage.getItem("location")));
   }, []);
+
   const handleClose = () => {
     setOpen(false)
   };
@@ -68,10 +80,50 @@ const LandingPage = ({ configData, landingPageData }) => {
   return (
     <>
       <PushNotificationLayout>
-        <HeroSection landingPageDataheroSection={landingPageData?.hero_section} />
-        {landingPageData?.trust_section?.trust_section_status === 1 ? (
-          <StatsSection trustSectionData={landingPageData?.trust_section} />
-        ) : null}
+        <Box
+          sx={{
+            position: "relative",
+            minHeight: { xs: "100vh", sm: "100vh", md: "100vh" },
+            marginTop: { xs: "-4rem", sm: "-5rem", md: "-6rem" },
+            paddingTop: { xs: "4rem", sm: "5rem", md: "6rem" },
+            pb: { xs: "3rem", sm: "4rem", md: "5rem" },
+          }}
+        >
+          {/* Content layer - rendered first, establishes height */}
+          <Box sx={{ position: "relative", zIndex: 2, width: "100%" }}>
+            <HeroSection landingPageDataheroSection={landingPageData?.hero_section} />
+            {landingPageData?.trust_section?.trust_section_status === 1 ? (
+              <StatsSection trustSectionData={landingPageData?.trust_section} />
+            ) : null}
+          </Box>
+          {/* Slider background - absolutely positioned behind content */}
+          <Box
+            sx={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              zIndex: 0,
+              pointerEvents: "none",
+            }}
+          >
+            {heroSliderImages.map((src, index) => (
+              <Box
+                key={src}
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: `url(${src})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  opacity: index === heroSectionSlide ? 1 : 0,
+                  transition: "opacity 1s ease-in-out",
+                }}
+              />
+            ))}
+          </Box>
+        </Box>
         {landingPageData?.available_zone_section
           ?.available_zone_status === 1 &&
           landingPageData?.available_zone_section?.available_zone_list?.length > 0 ? (

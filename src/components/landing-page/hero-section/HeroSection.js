@@ -19,28 +19,15 @@ const DynamicModuleSelection = dynamic(() =>
   import("./module-selection/ModuleSelectionRaw")
 );
 
-const sliderImages = ["/static/slider.png", "/static/about_us_banner.png"];
-
-const HeroSection = ({ landingPageDataheroSection }) => {
+const HeroSection = ({ landingPageDataheroSection, children }) => {
   const theme = useTheme();
   const isXSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const [currentLocation, setCurrentLocation] = useState(null);
-  const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       setCurrentLocation(window.localStorage.getItem("location"));
     }
-  }, []);
-
-  useEffect(() => {
-    if (sliderImages.length <= 1) return;
-
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
-    }, 6000);
-
-    return () => clearInterval(interval);
   }, []);
 
 
@@ -67,7 +54,7 @@ const HeroSection = ({ landingPageDataheroSection }) => {
           marginTop: calculateTopMargin(),
           borderRadius: "20px",
           position: "relative",
-          background: `linear-gradient(1.02deg, rgba(3, 157, 85, 0.1) -12.87%, rgba(3, 157, 85, 0.02) 99.13%)`,
+          background: "transparent",
           minHeight: { xs: "300px", sm: "380px", md: "520px" },
           overflow: "hidden",
           padding: { xs: "13px", md: "30px" },
@@ -78,37 +65,6 @@ const HeroSection = ({ landingPageDataheroSection }) => {
           },
         }}
       >
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 0,
-            pointerEvents: "none",
-          }}
-        >
-          {sliderImages.map((src, index) => (
-            <Box
-              key={src}
-              sx={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: `url(${src})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                opacity: index === currentSlide ? 1 : 0,
-                transition: "opacity 1s ease-in-out",
-              }}
-            />
-          ))}
-          <Box
-            sx={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(1.02deg, rgba(3, 157, 85, 0.75) -12.87%, rgba(3, 157, 85, 0.4) 99.13%)",
-            }}
-          />
-        </Box>
         <Box sx={{ position: "relative", zIndex: 2, width: "100%" }}>
           <CustomStackFullWidth spacing={2} sx={{ mb: 3, maxWidth: "780px", margin: "0 auto" }}>
 

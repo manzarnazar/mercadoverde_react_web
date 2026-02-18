@@ -16,6 +16,8 @@ import ButtonsContainer from "./ButtonsContainer";
 import { getStoresOrRestaurants } from "helper-functions/getStoresOrRestaurants";
 import { getModuleId } from "helper-functions/getModuleId";
 import { setPopularStores } from "redux/slices/storedData";
+import { setAllData } from "redux/slices/storeRegistrationData";
+import { RouteLinksData } from "../../../footer/demoLinks";
 import ThemeSwitches from "../ThemeSwitches";
 import CustomLanguage from "../language/CustomLanguage";
 import { getModule } from "helper-functions/getLanguage";
@@ -38,7 +40,10 @@ const MobileTopMenu = ({
     location = localStorage.getItem("location");
     token = localStorage.getItem("token");
   }
-  const { countryCode, language } = useSelector((state) => state.configData);
+  const { countryCode, language, configData } = useSelector(
+    (state) => state.configData
+  );
+  const { selectedModule } = useSelector((state) => state.utilsData);
   const rentalCategories = useSelector(
     (state) => state?.rentalCategoriesLists?.rentalCategories
   );
@@ -108,6 +113,26 @@ const MobileTopMenu = ({
   const getWishlistCount = () => {
     return wishLists?.item?.length + wishLists?.store?.length;
   };
+
+  const handleFooterLinkClick = (href, value) => {
+    if (value === "restaurant_owner") {
+      dispatch(setAllData(null));
+      router.push(
+        { pathname: href, query: { active: "active" } },
+        undefined,
+        { shallow: true }
+      );
+    } else if (value === "delivery_man" || value === "help-and-support") {
+      router.push(href, undefined, { shallow: true });
+    }
+    setOpenDrawer(false);
+  };
+
+  const handleFooterRoute = (href) => {
+    router.push(href, undefined, { shallow: true });
+    setOpenDrawer(false);
+  };
+
   return (
     <Box
       sx={{
@@ -206,6 +231,72 @@ const MobileTopMenu = ({
             </>
           </List>
         </Scrollbar>
+        <Box sx={{ paddingTop: "16px", borderTop: 1, borderColor: "divider" }}>
+          <List component="nav">
+            {RouteLinksData.map((item, index) => {
+              if (
+                (!configData?.toggle_dm_registration &&
+                  item.value === "delivery_man") ||
+                (!configData?.toggle_dm_registration &&
+                  item?.value === "restaurant_owner")
+              ) {
+                return null;
+              }
+              return (
+                <ListItemButton
+                  key={index}
+                  sx={{
+                    color: (theme) => theme.palette.primary.main,
+                    "&:hover": {
+                      backgroundColor: (theme) =>
+                        alpha(theme.palette.primary.main, 0.3),
+                    },
+                  }}
+                  onClick={() => handleFooterLinkClick(item.link, item.value)}
+                >
+                  <ListItemText
+                    sx={{ fontSize: "12px" }}
+                    primary={t(item.name)}
+                  />
+                </ListItemButton>
+              );
+            })}
+            <ListItemButton
+              sx={{
+                color: (theme) => theme.palette.primary.main,
+                "&:hover": {
+                  backgroundColor: (theme) =>
+                    alpha(theme.palette.primary.main, 0.3),
+                },
+              }}
+              onClick={() => handleFooterRoute("/about-us")}
+            >
+              <ListItemText
+                sx={{ fontSize: "12px" }}
+                primary={t("About Us")}
+              />
+            </ListItemButton>
+            <ListItemButton
+              sx={{
+                color: (theme) => theme.palette.primary.main,
+                "&:hover": {
+                  backgroundColor: (theme) =>
+                    alpha(theme.palette.primary.main, 0.3),
+                },
+              }}
+              onClick={() => handleFooterRoute("/track-order")}
+            >
+              <ListItemText
+                sx={{ fontSize: "12px" }}
+                primary={
+                  selectedModule?.module_type === "rental"
+                    ? t("Track Trip")
+                    : t("Track Order")
+                }
+              />
+            </ListItemButton>
+          </List>
+        </Box>
       </Box>
       <ButtonsContainer
         token={token}

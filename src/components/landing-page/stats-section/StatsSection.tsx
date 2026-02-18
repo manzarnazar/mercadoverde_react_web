@@ -93,12 +93,9 @@ const StatsTitle = styled(Typography)(({ theme }) => ({
 }));
 
 const StatsSection: React.FC<StatsSectionProps> = ({ trustSectionData }) => {
-    // Default trust section data if none provided
+    const trustData = trustSectionData;
 
-
-    const trustData = trustSectionData
-
-    if (trustData.trust_section_status !== 1) {
+    if (!trustData || trustData.trust_section_status !== 1) {
         return null;
     }
 
@@ -108,7 +105,7 @@ const StatsSection: React.FC<StatsSectionProps> = ({ trustSectionData }) => {
 
     return (
         <CustomContainer maxWidth="lg">
-            <Grid container spacing={{ xs: 1, sm: 3 }} pt={{ xs: "1rem", md: "3.5rem" }}>
+            <Grid container spacing={{ xs: 1, sm: 3 }} pt={{ xs: "1rem", md: "3.5rem" }} pb={{ xs: "0.5rem", md: "1rem" }}>
                 {activeCards.map((card: TrustCard, index: number) => (
                     <Grid item xs={6} sm={6} md={3} key={index}>
                         <StatsCard>
