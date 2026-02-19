@@ -3,7 +3,6 @@ import { Box, Stack } from "@mui/system";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Slider from "react-slick";
 import { getCurrentModuleType } from "helper-functions/getCurrentModuleType";
@@ -83,8 +82,6 @@ const ArrowWrapper = styled(Box)(({ theme }) => ({
   transition: "color 0.3s ease",
 }));
 const Card = ({ item, handleClick }) => {
-  const { t } = useTranslation();
-
   return (
     <CardWrapper onClick={() => handleClick(item)}>
       <LeftSection>
@@ -110,42 +107,6 @@ const Card = ({ item, handleClick }) => {
 
           >
             {item?.module_name}
-          </Typography>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            className="text"
-            sx={{
-              fontSize: "12px",
-              minHeight: "16px", // Reserve space even when empty
-              visibility: item?.module_type === "parcel" ? "hidden" : "visible"
-            }}
-          >
-            {item?.module_type !== "parcel" && (
-              <>
-                {t("Over")} {" "}
-                {item?.module_type === "ecommerce" ? (
-                  <>
-                    {item?.items_count > 2
-                      ? item?.items_count - 1
-                      : item?.items_count}
-                    {item?.items_count > 2 && "+"} {t("Items")}
-                  </>
-                ) : (
-                  <>
-                    {item?.stores_count > 2
-                      ? item?.stores_count - 1
-                      : item?.stores_count}
-                    {item?.stores_count > 2 && "+"}{" "}
-                    {item?.module_type === "food"
-                      ? t("Restaurants")
-                      : item?.module_type === "rental"
-                        ? t("Providers")
-                        : t("Stores")}
-                  </>
-                )}
-              </>
-            )}
           </Typography>
         </Stack>
       </LeftSection>

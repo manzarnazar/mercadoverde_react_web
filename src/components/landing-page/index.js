@@ -92,9 +92,9 @@ const LandingPage = ({ configData, landingPageData }) => {
           {/* Content layer - rendered first, establishes height */}
           <Box sx={{ position: "relative", zIndex: 2, width: "100%" }}>
             <HeroSection landingPageDataheroSection={landingPageData?.hero_section} />
-            {landingPageData?.trust_section?.trust_section_status === 1 ? (
+            {/* {landingPageData?.trust_section?.trust_section_status === 1 ? (
               <StatsSection trustSectionData={landingPageData?.trust_section} />
-            ) : null}
+            ) : null} */}
           </Box>
           {/* Slider background - absolutely positioned behind content */}
           <Box
