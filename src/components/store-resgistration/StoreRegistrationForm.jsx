@@ -50,8 +50,11 @@ export const generateInitialValues = (languages, allData) => {
     module_id: allData?.module_id || "",
     delivery_time_type: allData?.delivery_time_type || "",
     pickup_zone_id: allData?.pickup_zone_id || "",
-    tin: allData?.tin || "",
     tin_certificate_image: allData?.tin_certificate_image || "",
+    ine_image: allData?.ine_image || "",
+    ine_back_image: allData?.ine_back_image || "",
+    ine_image_preview: "",
+    ine_back_image_preview: "",
     cofepris_document_image: allData?.cofepris_document_image || "",
   };
 
@@ -183,8 +186,22 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   const lNameHandler = (value) => {
     RestaurantJoinFormik.setFieldValue("l_name", value);
   };
-  const tinNumberHandler = (value) => {
-    RestaurantJoinFormik.setFieldValue("tin", value);
+
+  const ineFrontUploadHandler = (file) => {
+    RestaurantJoinFormik.setFieldValue("ine_image", file);
+    RestaurantJoinFormik.setFieldValue("ine_image_preview", file ? URL.createObjectURL(file) : "");
+    RestaurantJoinFormik.setFieldTouched("ine_image", true);
+  };
+
+  const ineBackUploadHandler = (file) => {
+    RestaurantJoinFormik.setFieldValue("ine_back_image", file);
+    RestaurantJoinFormik.setFieldValue("ine_back_image_preview", file ? URL.createObjectURL(file) : "");
+    RestaurantJoinFormik.setFieldTouched("ine_back_image", true);
+  };
+
+  const tinCertificateUploadHandler = (file) => {
+    RestaurantJoinFormik.setFieldValue("tin_certificate_image", file || "");
+    RestaurantJoinFormik.setFieldTouched("tin_certificate_image", true);
   };
 
   const phoneHandler = (values) => {
@@ -221,14 +238,6 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
       value.currentTarget.files[0]
     );
     //RestaurantJoinFormik.setFieldTouched("cover_photo", true);
-  };
-  const singleFileUploadHandlerForTinFile = (value) => {
-    // const file = e.currentTarget.files[0];
-    RestaurantJoinFormik.setFieldValue("tin_certificate_image", value);
-    RestaurantJoinFormik.setFieldTouched("tin_certificate_image", true);
-  };
-  const imageOnchangeHandlerForTinImage = (value) => {
-    RestaurantJoinFormik.setFieldValue("tin_certificate_image", value);
   };
   const [cofeprisFile, setCofeprisFile] = useState(null);
   const cofeprisUploadHandler = (value) => {
@@ -359,6 +368,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
     setFile(null);
     setPreview(null);
     setCofeprisFile(null);
+    RestaurantJoinFormik.setFieldValue("tin_certificate_image", "");
     RestaurantJoinFormik.resetForm();
     dispatch(setInZone(null));
   };
@@ -489,15 +499,9 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
         >
           <BusinessTin
             RestaurantJoinFormik={RestaurantJoinFormik}
-            tinNumberHandler={tinNumberHandler}
-            imageOnchangeHandlerForTinImage={imageOnchangeHandlerForTinImage}
-            singleFileUploadHandlerForTinFile={
-              singleFileUploadHandlerForTinFile
-            }
-            preview={preview}
-            setFile={setFile}
-            file={file}
-            setPreview={setPreview}
+            tinCertificateUploadHandler={tinCertificateUploadHandler}
+            ineFrontUploadHandler={ineFrontUploadHandler}
+            ineBackUploadHandler={ineBackUploadHandler}
             cofeprisFile={cofeprisFile}
             setCofeprisFile={setCofeprisFile}
             cofeprisUploadHandler={cofeprisUploadHandler}

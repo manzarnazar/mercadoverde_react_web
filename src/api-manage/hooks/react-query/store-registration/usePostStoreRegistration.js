@@ -41,12 +41,13 @@ const postData = async (storeData) => {
       : [],
   };
 
-  if (storeData?.tin || storeData?.tin_certificate_image || storeData?.cofepris_document_image) {
+  if (storeData?.ine_image || storeData?.ine_back_image || storeData?.cofepris_document_image || storeData?.tin_certificate_image) {
     finalData = {
       ...finalData,
-      ...(storeData?.tin && { tin: storeData.tin }),
-      ...(storeData?.tin_certificate_image && {
-        tin_certificate_image: storeData.tin_certificate_image,
+      ...(storeData?.tin_certificate_image && { tin_certificate_image: storeData.tin_certificate_image }),
+      ...(storeData?.ine_image && { ine_image: storeData.ine_image }),
+      ...(storeData?.ine_back_image && {
+        ine_back_image: storeData.ine_back_image,
       }),
       ...(storeData?.cofepris_document_image && {
         cofepris_document_image: storeData.cofepris_document_image,

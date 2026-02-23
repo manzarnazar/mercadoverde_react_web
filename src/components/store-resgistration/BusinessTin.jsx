@@ -1,86 +1,101 @@
 import {
   Grid,
-  InputAdornment,
   Stack,
-  TextField,
   Typography,
 } from "@mui/material";
-import Image from "next/image";
 import { t } from "i18next";
 import {
   CustomBoxFullWidth,
 } from "styled-components/CustomStyles.style";
-import React, { useState } from "react";
+import React from "react";
 import { alpha, Box } from "@mui/system";
 import { useTheme } from "@emotion/react";
 import InputLabel from "@mui/material/InputLabel";
-import AccountCircle from '@mui/icons-material/AccountCircle';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import EditIcon from '@mui/icons-material/Edit';
-import DescriptionIcon from '@mui/icons-material/Description';
 import { toast } from "react-hot-toast";
 
-const acceptedFileInputFormat =
-  "application/pdf,image/*,text/plain,.doc, .docx,.txt";
-const supportedFormatMultiImages = [
-  "jpg",
-  "jpeg",
-  "gif",
-  "png",
-  "pdf",
-  "doc",
-  "docx",
-  "deb",
-];
+const IMAGE_ACCEPT = "image/jpeg,image/jpg,image/png,image/gif,image/webp";
+const CURP_RFC_ACCEPT = "image/jpeg,image/jpg,image/png,application/pdf";
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+
 const BusinessTin = ({
   RestaurantJoinFormik,
-  imageOnchangeHandlerForTinImage,
-  singleFileUploadHandlerForTinFile,
-  tinNumberHandler,
-  file,
-  setFile,
-  preview,
-  setPreview,
+  tinCertificateUploadHandler,
+  ineFrontUploadHandler,
+  ineBackUploadHandler,
   cofeprisFile,
   setCofeprisFile,
   cofeprisUploadHandler,
 }) => {
   const theme = useTheme();
-  const handleFileChange = (e) => {
+
+  const handleTinCertificateChange = (e) => {
     const selected = e.target.files[0];
-
     if (selected) {
-      const fileName = selected.name;
-      const fileExtension = fileName.split('.').pop().toLowerCase();
-      const forbiddenExtensions = ['js', 'php'];
-
-      if (forbiddenExtensions.includes(fileExtension)) {
+      const fileExtension = selected.name.split('.').pop().toLowerCase();
+      if (['js', 'php'].includes(fileExtension)) {
         toast.error(t("File type not supported"));
-        e.target.value = ''; // Clear the input
+        e.target.value = '';
         return;
       }
-
-      if (selected.size < 1024 * 1024) {
-        // Set state for UI feedback
-        setFile(selected);
-
-        // Call preview/image handler
-        imageOnchangeHandlerForTinImage(selected);
-
-        // Call upload handler
-        singleFileUploadHandlerForTinFile(selected);
-
-        // Show preview only if image
-        if (selected.type.startsWith("image/")) {
-          const imageUrl = URL.createObjectURL(selected);
-          setPreview(imageUrl);
-        } else {
-          setPreview(null);
-        }
-      } else {
-        // alert(t("File must be less than 1MB"));
+      if (selected.size > MAX_FILE_SIZE) {
+        toast.error(t("File size must be less than 2 MB"));
+        e.target.value = '';
+        return;
       }
+      tinCertificateUploadHandler(selected);
+    } else {
+      tinCertificateUploadHandler(null);
     }
+    e.target.value = '';
+  };
+
+  const handleIneFrontChange = (e) => {
+    const selected = e.target.files[0];
+    if (selected) {
+      const fileExtension = selected.name.split('.').pop().toLowerCase();
+      if (['js', 'php'].includes(fileExtension)) {
+        toast.error(t("File type not supported"));
+        e.target.value = '';
+        return;
+      }
+      if (selected.size > MAX_FILE_SIZE) {
+        toast.error(t("File size must be less than 2 MB"));
+        e.target.value = '';
+        return;
+      }
+      if (!selected.type.startsWith("image/")) {
+        toast.error(t("Please upload an image file"));
+        e.target.value = '';
+        return;
+      }
+      ineFrontUploadHandler(selected);
+    }
+    e.target.value = '';
+  };
+
+  const handleIneBackChange = (e) => {
+    const selected = e.target.files[0];
+    if (selected) {
+      const fileExtension = selected.name.split('.').pop().toLowerCase();
+      if (['js', 'php'].includes(fileExtension)) {
+        toast.error(t("File type not supported"));
+        e.target.value = '';
+        return;
+      }
+      if (selected.size > MAX_FILE_SIZE) {
+        toast.error(t("File size must be less than 2 MB"));
+        e.target.value = '';
+        return;
+      }
+      if (!selected.type.startsWith("image/")) {
+        toast.error(t("Please upload an image file"));
+        e.target.value = '';
+        return;
+      }
+      ineBackUploadHandler(selected);
+    }
+    e.target.value = '';
   };
 
   const handleCofeprisChange = (e) => {
@@ -94,7 +109,7 @@ const BusinessTin = ({
         e.target.value = '';
         return;
       }
-      if (selected.size > 2 * 1024 * 1024) {
+      if (selected.size > MAX_FILE_SIZE) {
         toast.error(t("File size must be less than 2 MB"));
         e.target.value = '';
         return;
@@ -104,423 +119,108 @@ const BusinessTin = ({
     }
   };
 
-  // Helper function to truncate filename with ellipsis before extension
-  const truncateFilename = (filename, maxLength = 25) => {
-    if (filename.length <= maxLength) return filename;
-
-    const lastDotIndex = filename.lastIndexOf('.');
-    if (lastDotIndex === -1) {
-      // No extension found, just truncate
-      return filename.substring(0, maxLength - 3) + '...';
-    }
-
-    const extension = filename.substring(lastDotIndex);
-    const nameWithoutExt = filename.substring(0, lastDotIndex);
-    const availableLength = maxLength - extension.length - 3; // 3 for "..."
-
-    if (availableLength <= 0) {
-      return '...' + extension;
-    }
-
-    return nameWithoutExt.substring(0, availableLength) + '...' + extension;
+  const uploadBoxSx = {
+    width: "100%",
+    minHeight: "100px",
+    border: `2px dashed ${alpha(theme.palette.neutral[400], 0.6)}`,
+    padding: "1.25rem",
+    borderRadius: "8px",
+    backgroundColor: alpha(theme.palette.neutral[500], 0.08),
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    "&:hover": {
+      borderColor: theme.palette.primary.main,
+      backgroundColor: alpha(theme.palette.primary.main, 0.06),
+    },
   };
 
+  const renderUploadField = ({ label, restrictionText, inputId, accept, displayValue, onChange }) => (
+    <Stack spacing={1}>
+      <InputLabel sx={{ fontWeight: 600, fontSize: { xs: "12px", sm: "14px" }, color: theme.palette.text.primary }}>
+        {label} <Typography component="span" color="error">*</Typography>
+      </InputLabel>
+      <Typography fontSize="12px" sx={{ color: alpha(theme.palette.neutral[600], 0.9) }}>
+        {restrictionText}
+      </Typography>
+      <Box component="label" htmlFor={inputId} sx={uploadBoxSx}>
+        <Stack direction="row" spacing={2} alignItems="center" justifyContent="center">
+          <CloudUploadIcon sx={{ fontSize: "2rem", color: alpha(theme.palette.neutral[600], 0.7) }} />
+          <Typography fontSize="13px" sx={{ color: alpha(theme.palette.neutral[600], 0.8) }}>
+            {displayValue || t("Select a file here")}
+          </Typography>
+        </Stack>
+        <input id={inputId} type="file" hidden accept={accept} onChange={onChange} />
+      </Box>
+    </Stack>
+  );
+
+  const curpRfcDisplay = RestaurantJoinFormik.values.tin_certificate_image && typeof RestaurantJoinFormik.values.tin_certificate_image === "object" && RestaurantJoinFormik.values.tin_certificate_image.name
+    ? RestaurantJoinFormik.values.tin_certificate_image.name
+    : null;
+  const ineFrontDisplay = RestaurantJoinFormik.values.ine_image && typeof RestaurantJoinFormik.values.ine_image === "object" && RestaurantJoinFormik.values.ine_image.name
+    ? RestaurantJoinFormik.values.ine_image.name
+    : null;
+  const ineBackDisplay = RestaurantJoinFormik.values.ine_back_image && typeof RestaurantJoinFormik.values.ine_back_image === "object" && RestaurantJoinFormik.values.ine_back_image.name
+    ? RestaurantJoinFormik.values.ine_back_image.name
+    : null;
+  const cofeprisDisplay = cofeprisFile?.name || null;
 
   return (
-    <>
-      <CustomBoxFullWidth>
-        <Typography fontSize={{ xs: "16px", sm: "18px" }} fontWeight="500" textAlign="left" p={{ xs: 1.2, sm: 2 }} sx={{
-          borderBottom: `1px solid ${alpha(
-            theme.palette.neutral[400],
-            0.2
-          )}`,
-        }}>
-          {t("CURP/RFC (SITUACION FISCAL)")}
-        </Typography>
+    <CustomBoxFullWidth>
+      <Typography fontSize={{ xs: "16px", sm: "18px" }} fontWeight="600" textAlign="left" p={{ xs: 1.2, sm: 2 }} sx={{
+        borderBottom: `1px solid ${alpha(theme.palette.neutral[400], 0.2)}`,
+        color: theme.palette.text.primary,
+      }}>
+        {t("Identity Info")}
+      </Typography>
 
-        <Stack px={2} py={3}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} lg={6}>
-              <Grid container spacing={4}>
-                <Grid item xs={12}>
-                  <TextField
-                    fontSize="12px"
-                    label={t("CURP/RFC (SITUACION FISCAL)")}
-                    placeholder={t("Enter CURP or RFC")}
-                    type="text"
-                    //inputMode="numeric"
-                    fullWidth
-                    name="tin"
-                    value={RestaurantJoinFormik.values.tin}
-                    onChange={RestaurantJoinFormik.handleChange}
-                    onBlur={RestaurantJoinFormik.handleBlur}
-
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <AccountCircle
-                            sx={{
-                              color: alpha(theme.palette.neutral[400], 0.7),
-                              fontSize: "18px",
-                            }}
-                          />
-                        </InputAdornment>
-                      ),
-                    }}
-                    error={
-                      RestaurantJoinFormik.touched.tin &&
-                      Boolean(RestaurantJoinFormik.errors.tin)
-                    }
-                    helperText={
-                      RestaurantJoinFormik.touched.tin &&
-                      RestaurantJoinFormik.errors.tin
-                    }
-                    sx={{
-                      "& .MuiInputBase-root": {
-                        height: "45px",
-                      },
-                      "& .MuiInputBase-input": {
-                        fontSize: "12px",
-                        padding: "0 14px", // Adjust padding to center the text vertically
-                      },
-                    }}
-                  />
-                </Grid>
-              </Grid>
-            </Grid>
-            <Grid item xs={12} lg={6}>
-              <Stack spacing={2}>
-                {/* Label and Info */}
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <InputLabel
-                    sx={{
-                      fontWeight: 600,
-                      fontSize: { xs: "12px", sm: "14px" },
-                      color: (theme) => theme.palette.text.primary,
-                    }}
-                  >
-                    {t("CURP/RFC Certificate (Situación Fiscal)")}
-                  </InputLabel>
-                  <Typography
-                    fontSize="12px"
-                    sx={{
-                      color: (theme) => theme.palette.neutral[400],
-                    }}
-                  >
-                    ({t("pdf, doc, jpg. File size : max 2 MB")})
-                  </Typography>
-                </Stack>
-
-                <Box
-                  sx={{
-                    width: "100%",
-                    maxWidth: "300px",
-                    maxHeight: "130px",
-                    position: "relative",
-                  }}
-                >
-                  {file ? (
-                    <Box
-                      sx={{
-                        width: "100%",
-                        border: `1px dashed ${alpha(theme.palette.neutral[400], 0.5)}`,
-                        borderRadius: "8px",
-                        backgroundColor: theme.palette.background.paper,
-                        position: "relative",
-                      }}
-                    >
-                      {/* Edit Button */}
-                      <Box
-                        component="label"
-                        htmlFor="file-input"
-                        onClick={(e) => e.stopPropagation()}
-                        sx={{
-                          position: "absolute",
-                          top: "1rem",
-                          right: "1rem",
-                          backgroundColor: theme.palette.info.main,
-                          color: "white",
-                          width: "26px",
-                          height: "26px",
-                          borderRadius: "0.25rem",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          cursor: "pointer",
-                          transition: "all 0.2s ease-in-out",
-                          zIndex: 2,
-                          "&:hover": {
-                            backgroundColor: theme.palette.info.dark,
-                            transform: "scale(1.05)",
-                          },
-                        }}
-                      >
-                        <EditIcon sx={{ fontSize: "1rem" }} />
-                      </Box>
-
-                      {preview ? (
-                        // Image preview - clickable to view
-                        <Box
-                          onClick={() => window.open(preview, '_blank')}
-                          sx={{
-                            cursor: "pointer",
-                            borderRadius: "8px",
-                            overflow: "hidden",
-                            "&:hover": {
-                              opacity: 0.9,
-                            },
-                          }}
-                        >
-                          <Image
-                            src={preview}
-                            alt="Uploaded preview"
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            style={{
-                              width: "100%",
-                              height: "auto",
-                              maxHeight: "130px",
-                              objectFit: "cover",
-                              display: "block",
-                            }}
-                          />
-                        </Box>
-                      ) : (
-                        // PDF/Document preview - two sections design
-                        <Box>
-                          {/* Top Section - PDF Preview with Dark Overlay */}
-                          <Box
-                            onClick={() => {
-                              if (file) {
-                                const fileUrl = URL.createObjectURL(file);
-                                window.open(fileUrl, '_blank');
-                              }
-                            }}
-                            sx={{
-                              position: "relative",
-                              height: "60px",
-                              backgroundColor: alpha(theme.palette.neutral[400], 0.1),
-                              borderRadius: "8px 8px 0 0",
-                              cursor: "pointer",
-                              overflow: "hidden",
-                            }}
-                          >
-                            {/* PDF Preview */}
-                            <object
-                              data={file ? URL.createObjectURL(file) : ''}
-                              type="application/pdf"
-                              style={{
-                                width: "100%",
-                                height: "100%",
-                                pointerEvents: "none",
-                              }}
-                            >
-                              {/* Fallback icon if PDF can't be rendered */}
-                              <Box
-                                sx={{
-                                  width: "100%",
-                                  height: "100%",
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                }}
-                              >
-                                <DescriptionIcon
-                                  sx={{
-                                    fontSize: "3rem",
-                                    color: alpha(theme.palette.neutral[400], 0.3),
-                                  }}
-                                />
-                              </Box>
-                            </object>
-
-                            {/* Dark Overlay */}
-                            <Box
-                              className="overlay"
-                              sx={{
-                                position: "absolute",
-                                top: 0,
-                                left: 0,
-                                right: 0,
-                                bottom: 0,
-                                backgroundColor: "rgba(0, 0, 0, 0.4)",
-                                opacity: 0.5,
-                                pointerEvents: "none",
-                              }}
-                            />
-                          </Box>
-
-                          {/* Bottom Section - Filename and Text with Icon */}
-                          <Box
-                            onClick={() => {
-                              if (file) {
-                                const fileUrl = URL.createObjectURL(file);
-                                window.open(fileUrl, '_blank');
-                              }
-                            }}
-                            sx={{
-                              padding: "0.75rem",
-                              backgroundColor: theme.palette.background.paper,
-                              borderRadius: "0 0 8px 8px",
-                              cursor: "pointer",
-                              transition: "background-color 0.2s ease-in-out",
-                              "&:hover": {
-                                backgroundColor: alpha(theme.palette.neutral[100], 0.5),
-                              },
-                            }}
-                          >
-                            <Stack direction="row" spacing={1} alignItems="center">
-                              {/* Document Icon on the left */}
-                              <DescriptionIcon
-                                sx={{
-                                  fontSize: "2.5rem",
-                                  color: alpha(theme.palette.neutral[600], 0.3),
-                                }}
-                              />
-                              {/* Text content */}
-                              <Stack spacing={0.25} sx={{ flex: 1 }}>
-                                <Typography
-                                  fontSize="14px"
-                                  fontWeight="500"
-                                  sx={{
-                                    color: theme.palette.neutral[1000],
-                                    wordBreak: "break-word",
-                                  }}
-                                >
-                                  {truncateFilename(file.name)}
-                                </Typography>
-                                <Typography
-                                  fontSize="12px"
-                                  sx={{
-                                    color: alpha(theme.palette.neutral[600], 0.8),
-                                  }}
-                                >
-                                  {t("Click to view The file")}
-                                </Typography>
-                              </Stack>
-                            </Stack>
-                          </Box>
-                        </Box>
-                      )}
-                    </Box>
-                  ) : (
-                    <Box
-                      component="label"
-                      htmlFor="file-input"
-                      sx={{
-                        width: "100%",
-                        border: `1px dashed ${alpha(theme.palette.neutral[400], 0.5)}`,
-                        padding: "1.5rem",
-                        borderRadius: "8px",
-                        backgroundColor: theme.palette.background.paper,
-                        cursor: "pointer",
-                        transition: "all 0.2s ease-in-out",
-                        display: "block",
-                        "&:hover": {
-                          borderColor: theme.palette.primary.main,
-                          backgroundColor: alpha(theme.palette.primary.main, 0.02),
-                        },
-                      }}
-                    >
-                      <Stack
-                        direction="row"
-                        spacing={2}
-                        alignItems="center"
-                        justifyContent="center"
-                      >
-                        <CloudUploadIcon
-                          sx={{
-                            fontSize: "2.5rem",
-                            color: alpha(theme.palette.neutral[600], 0.6),
-                          }}
-                        />
-                        <Stack direction="row" spacing={0.5}>
-                          <Typography
-                            fontSize="12px"
-                            sx={{
-                              color: theme.palette.neutral[600],
-                              fontWeight: 400,
-                            }}
-                          >
-                            {t("Select a file ")}
-                          </Typography>
-
-                          <Typography
-                            fontSize="12px"
-                            sx={{
-                              color: theme.palette.neutral[600],
-                              fontWeight: 400,
-                            }}
-                          >
-                            {t("here")}
-                          </Typography>
-                        </Stack>
-                      </Stack>
-                    </Box>
-                  )}
-                  <input
-                    id="file-input"
-                    type="file"
-                    hidden
-                    accept=".pdf, .doc, .docx, .jpeg, .jpg, .png"
-                    onChange={handleFileChange}
-                  />
-                </Box>
-              </Stack>
-            </Grid>
-            <Grid item xs={12}>
-              <Stack spacing={1}>
-                <InputLabel
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: { xs: "12px", sm: "14px" },
-                    color: theme.palette.text.primary,
-                  }}
-                >
-                  {t("COFEPRIS Document (Health Regulatory Permission)")}
-                </InputLabel>
-                <Typography fontSize="12px" sx={{ color: alpha(theme.palette.neutral[600], 0.9) }}>
-                  {t("Pdf, doc, jpg. File size : max 2 MB")}
-                </Typography>
-                <Box
-                  component="label"
-                  htmlFor="cofepris-file-input"
-                  sx={{
-                    width: "100%",
-                    maxWidth: "300px",
-                    border: `1px dashed ${alpha(theme.palette.neutral[400], 0.5)}`,
-                    padding: "1.5rem",
-                    borderRadius: "8px",
-                    backgroundColor: theme.palette.background.paper,
-                    cursor: "pointer",
-                    display: "block",
-                    "&:hover": {
-                      borderColor: theme.palette.primary.main,
-                      backgroundColor: alpha(theme.palette.primary.main, 0.02),
-                    },
-                  }}
-                >
-                  <Stack direction="row" spacing={2} alignItems="center">
-                    <CloudUploadIcon sx={{ fontSize: "2rem", color: alpha(theme.palette.neutral[600], 0.6) }} />
-                    <Typography fontSize="12px" color="text.secondary">
-                      {cofeprisFile ? cofeprisFile.name : t("Select a file")} {t("here")}
-                    </Typography>
-                  </Stack>
-                </Box>
-                <input
-                  id="cofepris-file-input"
-                  type="file"
-                  hidden
-                  accept=".pdf, .doc, .docx, .jpeg, .jpg, .png"
-                  onChange={handleCofeprisChange}
-                />
-              </Stack>
-            </Grid>
+      <Stack px={2} py={3}>
+        <Grid container spacing={3}>
+          <Grid item xs={12} sm={4}>
+            {renderUploadField({
+              label: t("CURP/RFC"),
+              restrictionText: t("JPG, JPEG, PNG, PDF. Max 2 MB"),
+              inputId: "curp-rfc-certificate-input",
+              accept: CURP_RFC_ACCEPT,
+              displayValue: curpRfcDisplay,
+              onChange: handleTinCertificateChange,
+            })}
           </Grid>
-        </Stack>
-      </CustomBoxFullWidth>
-    </>
+          <Grid item xs={12} sm={4}>
+            {renderUploadField({
+              label: t("INE (Mexican national ID) - Front"),
+              restrictionText: t("JPG, JPEG, PNG. Max 2 MB"),
+              inputId: "ine-image-front",
+              accept: IMAGE_ACCEPT,
+              displayValue: ineFrontDisplay,
+              onChange: handleIneFrontChange,
+            })}
+          </Grid>
+          <Grid item xs={12} sm={4}>
+            {renderUploadField({
+              label: t("INE (Mexican national ID) - Back"),
+              restrictionText: t("JPG, JPEG, PNG. Max 2 MB"),
+              inputId: "ine-image-back",
+              accept: IMAGE_ACCEPT,
+              displayValue: ineBackDisplay,
+              onChange: handleIneBackChange,
+            })}
+          </Grid>
+          <Grid item xs={12} sm={4}>
+            {renderUploadField({
+              label: t("COFEPRIS"),
+              restrictionText: t("JPG, JPEG, PNG, PDF. Max 2 MB"),
+              inputId: "cofepris-file-input",
+              accept: CURP_RFC_ACCEPT,
+              displayValue: cofeprisDisplay,
+              onChange: handleCofeprisChange,
+            })}
+          </Grid>
+        </Grid>
+      </Stack>
+    </CustomBoxFullWidth>
   );
 };
 

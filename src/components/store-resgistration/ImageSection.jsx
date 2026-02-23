@@ -5,6 +5,15 @@ import InputLabel from "@mui/material/InputLabel";
 import ImageUploaderWithPreview from "components/single-file-uploader-with-preview/ImageUploaderWithPreview";
 import { Typography, Stack, useTheme, Box } from "@mui/material";
 
+// Theme-based (no custom hex colors) - kept for backwards compatibility if referenced
+const getUploadPanelColors = (theme) => ({
+	panelBg: theme.palette.background?.default ?? "#fff",
+	title: theme.palette.text?.primary ?? "#000",
+	asterisk: theme.palette.error?.main ?? "red",
+	description: theme.palette.text?.secondary ?? "#666",
+	linkText: theme.palette.info?.dark ?? "#1976d2",
+});
+
 const ImageSection = ({
 	RestaurantJoinFormik,
 	singleFileUploadHandlerForImage,
@@ -14,6 +23,7 @@ const ImageSection = ({
 }) => {
 	const { t } = useTranslation();
 	const theme = useTheme();
+	const UPLOAD_PANEL_COLORS = getUploadPanelColors(theme);
 
 	return (
 		<CustomStackFullWidth
@@ -24,7 +34,7 @@ const ImageSection = ({
 		>
 			<Box
 				sx={{
-					backgroundColor: theme.palette.background.default,
+					backgroundColor: UPLOAD_PANEL_COLORS.panelBg,
 					borderRadius: ".5rem",
 					padding: "1rem",
 					textAlign: "center",
@@ -35,12 +45,12 @@ const ImageSection = ({
 						<InputLabel
 							sx={{
 								fontWeight: "500",
-								color: theme.palette.neutral[1000],
+								color: UPLOAD_PANEL_COLORS.title,
 							}}
 						>
-							{t("Business Cover")}<span style={{ color: "red" }}>*</span>
+							{t("Business Cover")}<span style={{ color: UPLOAD_PANEL_COLORS.asterisk }}>*</span>
 						</InputLabel>
-						<Typography fontSize="10px" mt={.25}>
+						<Typography fontSize="10px" mt={0.25} sx={{ color: UPLOAD_PANEL_COLORS.description }}>
 							{t("JPG, JPEG, PNG,WEBP  Less Than 1MB (Ratio 2:1)")}
 						</Typography>
 					</Stack>
@@ -76,7 +86,7 @@ const ImageSection = ({
 			</Box>
 			<Box
 				sx={{
-					backgroundColor: theme.palette.background.default,
+					backgroundColor: UPLOAD_PANEL_COLORS.panelBg,
 					borderRadius: ".5rem",
 					padding: "1rem",
 					textAlign: "center",
@@ -87,12 +97,12 @@ const ImageSection = ({
 						<InputLabel
 							sx={{
 								fontWeight: "500",
-								color: (theme) => theme.palette.neutral[1000],
+								color: UPLOAD_PANEL_COLORS.title,
 							}}
 						>
-							{t("Business Logo")}<span style={{ color: "red" }}>*</span>
+							{t("Business Logo")}<span style={{ color: UPLOAD_PANEL_COLORS.asterisk }}>*</span>
 						</InputLabel>
-						<Typography fontSize="10px" mt={.25}>
+						<Typography fontSize="10px" mt={0.25} sx={{ color: UPLOAD_PANEL_COLORS.description }}>
 							{t("JPG, JPEG, PNG,WEBP Less Than 1MB (Ratio 1:1)")}
 						</Typography>
 					</Stack>

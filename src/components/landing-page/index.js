@@ -80,23 +80,17 @@ const LandingPage = ({ configData, landingPageData }) => {
   return (
     <>
       <PushNotificationLayout>
+        {/* Slider section - full viewport 100vh x 100vw, starts below navbar */}
         <Box
           sx={{
             position: "relative",
-            minHeight: { xs: "100vh", sm: "100vh", md: "100vh" },
-            marginTop: { xs: "-4rem", sm: "-5rem", md: "-6rem" },
-            paddingTop: { xs: "4rem", sm: "5rem", md: "6rem" },
-            pb: { xs: "3rem", sm: "4rem", md: "5rem" },
+            width: "100vw",
+            height: "100vh",
+            minHeight: "100vh",
+            marginLeft: "calc(-50vw + 50%)",
+            marginTop: { xs: "4rem", sm: "5rem", md: "6rem" },
           }}
         >
-          {/* Content layer - rendered first, establishes height */}
-          <Box sx={{ position: "relative", zIndex: 2, width: "100%" }}>
-            <HeroSection landingPageDataheroSection={landingPageData?.hero_section} />
-            {/* {landingPageData?.trust_section?.trust_section_status === 1 ? (
-              <StatsSection trustSectionData={landingPageData?.trust_section} />
-            ) : null} */}
-          </Box>
-          {/* Slider background - absolutely positioned behind content */}
           <Box
             sx={{
               position: "absolute",
@@ -123,6 +117,13 @@ const LandingPage = ({ configData, landingPageData }) => {
               />
             ))}
           </Box>
+        </Box>
+        {/* Content section - titles, location search, module selection, stats */}
+        <Box sx={{ background: theme => theme.palette.neutral[100], py: { xs: "2rem", md: "3rem" } }}>
+          <HeroSection landingPageDataheroSection={landingPageData?.hero_section} />
+          {landingPageData?.trust_section?.trust_section_status === 1 ? (
+            <StatsSection trustSectionData={landingPageData?.trust_section} />
+          ) : null}
         </Box>
         {landingPageData?.available_zone_section
           ?.available_zone_status === 1 &&
