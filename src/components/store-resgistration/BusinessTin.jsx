@@ -136,10 +136,10 @@ const BusinessTin = ({
     },
   };
 
-  const renderUploadField = ({ label, restrictionText, inputId, accept, displayValue, onChange }) => (
+  const renderUploadField = ({ label, restrictionText, inputId, accept, displayValue, onChange, required = true }) => (
     <Stack spacing={1}>
       <InputLabel sx={{ fontWeight: 600, fontSize: { xs: "12px", sm: "14px" }, color: theme.palette.text.primary }}>
-        {label} <Typography component="span" color="error">*</Typography>
+        {label} {required && <Typography component="span" color="error">*</Typography>}
       </InputLabel>
       <Typography fontSize="12px" sx={{ color: alpha(theme.palette.neutral[600], 0.9) }}>
         {restrictionText}
@@ -210,12 +210,13 @@ const BusinessTin = ({
           </Grid>
           <Grid item xs={12} sm={4}>
             {renderUploadField({
-              label: t("COFEPRIS"),
+              label: t("COFEPRIS") + " (" + t("Optional") + ")",
               restrictionText: t("JPG, JPEG, PNG, PDF. Max 2 MB"),
               inputId: "cofepris-file-input",
               accept: CURP_RFC_ACCEPT,
               displayValue: cofeprisDisplay,
               onChange: handleCofeprisChange,
+              required: false,
             })}
           </Grid>
         </Grid>

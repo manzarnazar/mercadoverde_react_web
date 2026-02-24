@@ -80,13 +80,13 @@ const LandingPage = ({ configData, landingPageData }) => {
   return (
     <>
       <PushNotificationLayout>
-        {/* Slider section - full viewport 100vh x 100vw, starts below navbar */}
+        {/* Slider section - rectangle on mobile, full viewport on desktop */}
         <Box
           sx={{
             position: "relative",
             width: "100vw",
-            height: "100vh",
-            minHeight: "100vh",
+            height: { xs: "45vh", sm: "70vh", md: "100vh" },
+            minHeight: { xs: "220px", sm: "400px", md: "100vh" },
             marginLeft: "calc(-50vw + 50%)",
             marginTop: { xs: "4rem", sm: "5rem", md: "6rem" },
           }}
