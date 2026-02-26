@@ -218,6 +218,16 @@ const BusinessTin = ({
               onChange: handleCofeprisChange,
               required: false,
             })}
+            <Typography component="span" fontSize="12px" sx={{ display: "block", mt: 0.5 }}>
+              <a
+                href="https://www.instagram.com/a.canna.mex"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: theme.palette.primary.main, textDecoration: "none" }}
+              >
+                {t("Get COFEPRIS")}
+              </a>
+            </Typography>
           </Grid>
         </Grid>
       </Stack>

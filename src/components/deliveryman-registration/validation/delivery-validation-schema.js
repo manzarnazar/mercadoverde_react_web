@@ -83,14 +83,15 @@ const deliveryManValidationSchema = () => {
         !value || (value.type && value.type.startsWith("image/"))
       ),
 
-    cofepris_image: Yup.mixed()
-      .required("COFEPRIS document is required")
-      .test("fileType", "File must be image or PDF", (value) =>
+    cofepris_image: Yup.mixed().test(
+      "fileType",
+      "File must be image or PDF",
+      (value) =>
         !value ||
-        (value.type && (
-          value.type.startsWith("image/") || value.type === "application/pdf"
-        ))
-      ),
+        (value.type &&
+          (value.type.startsWith("image/") ||
+            value.type === "application/pdf"))
+    ),
 
     image: Yup.mixed()
       .required("Profile image is required")

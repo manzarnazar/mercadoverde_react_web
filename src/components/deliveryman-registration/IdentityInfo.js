@@ -25,6 +25,7 @@ const DocumentUploadField = ({
   handleFieldChange,
   acceptFormats = acceptedFileFormats,
   hintText = "JPG, JPEG, PNG, PDF. Max 2 MB",
+  required = true,
 }) => {
   const theme = useTheme();
 
@@ -59,7 +60,8 @@ const DocumentUploadField = ({
           color: theme.palette.text.primary,
         }}
       >
-        {label} *
+        {label}
+        {required && " *"}
       </InputLabel>
       <Typography
         fontSize="12px"
@@ -167,13 +169,14 @@ const IdentityInfo = ({
         </Grid>
         <Grid item xs={12} md={4}>
           <DocumentUploadField
-            label={t("COFEPRIS")}
+            label={t("COFEPRIS") + " (" + t("Optional") + ")"}
             fieldKey="cofepris_image"
             file={cofeprisImage}
             onFileChange={setCofeprisImage}
             formikTouched={deliveryManFormik.touched.cofepris_image}
             formikError={deliveryManFormik.errors.cofepris_image}
             handleFieldChange={handleFieldChange}
+            required={false}
           />
         </Grid>
       </Grid>
