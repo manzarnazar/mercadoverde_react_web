@@ -49,6 +49,7 @@ export const english = {
   "According to government regulations, prescription is mandatory for ordering some medicines.": "According to government regulations, prescription is mandatory for ordering some medicines.",
   "Account Info": "Account Info",
   "Account Information": "Account Information",
+  "Account Deletion": "Account Deletion",
   "Account has been deleted": "Account has been deleted",
   "Action": "Action",
   "Active Order": "Active Order",

@@ -34,6 +34,17 @@ const FooterBottomItems = ({ configData,handleClickToRoute }) => {
             >
                 {t("Privacy Policy")}
             </Typography>
+            <Typography
+                onClick={() => handleClickToRoute("/account-deletion")}
+                sx={{
+                    cursor: "pointer",
+                    "&:hover": {
+                        color: theme.palette.primary.main,
+                    },
+                }}
+            >
+                {t("Account Deletion")}
+            </Typography>
             {configData?.refund_policy !== 0 && (
                 <Typography
                     onClick={() => handleClickToRoute("/refund-policy")}

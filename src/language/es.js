@@ -42,6 +42,7 @@ const spanish = {
   "According to government regulations, prescription is mandatory for ordering some medicines.": "Según la normativa, la receta es obligatoria para pedir algunos medicamentos.",
   "Account Info": "Info de cuenta",
   "Account Information": "Información de la cuenta",
+  "Account Deletion": "Eliminación de cuenta",
   "Account has been deleted": "La cuenta ha sido eliminada",
   "Action": "Acción",
   "Active Order": "Pedido activo",

@@ -353,6 +353,7 @@ export const bengali = {
   Copy: "ينسخ",
   "Terms & Conditions": "البنود و الظروف",
   "Privacy Policy": "سياسة الخصوصية",
+  "Account Deletion": "حذف الحساب",
   "Additional Note": "مذكرة إضافية",
   "Only for First Order": "فقط للطلب الأول",
   "Quick Links": "روابط سريعة",

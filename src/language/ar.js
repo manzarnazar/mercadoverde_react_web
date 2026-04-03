@@ -572,6 +572,7 @@ export const arabic = {
 	"Additional Note": "مذكرة إضافية",
 	"Terms & Conditions": "البنود و الظروف",
 	"Privacy Policy": "سياسة الخصوصية",
+	"Account Deletion": "حذف الحساب",
 	"Quick Links": "روابط سريعة",
 	"Contact us": "اتصل بنا",
 	"About Us": "معلومات عنا",
